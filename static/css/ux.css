@@ -1046,9 +1046,10 @@ html {
     margin-bottom: var(--s-6);
 }
 
-/* A Vietnamese word or saying and its translation, set apart with five lines of room each side */
+/* A Vietnamese word or saying and its translation, set apart to the right, with five lines of room each side */
 .essay p.essay-verse {
     margin: calc(5em * var(--lh)) 0;
+    text-align: right;
 }
 
 /* Title with the speaker beside it: off is dimmed, like the nav switches */
