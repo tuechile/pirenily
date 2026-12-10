@@ -190,7 +190,6 @@ body {
     filter: grayscale(100%);
     padding-left: 0.5rem;
     padding-right: 0.5rem;
-    -webkit-filter: grayscale(100%);
 }
 
 /* Icons from partials/icons.html: line drawings in the text color, so every view and theme recolors them */
@@ -220,148 +219,13 @@ a:focus-visible .contact-logo {
   display: block;
 }
 
-/* Code page: cards in two columns, one on narrow screens */
-.project-grid{
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 2rem;
-  width: min(1100px, 80vw);
-  margin: 0 auto;
-}
-
-.project-grid .project-thumb{
-  width: 100%;
-}
-
 .code-grid{
   margin-top: 3rem;
 }
 
 /* Cards in a column of one or two; spacing lives on the card so the subgrid below can use row-gap: 0 */
-.project-grid,
 .design-list{
   row-gap: 0;
-}
-
-.project-grid .project-cell,
-.design-list .project-thumb{
-  margin-bottom: 3rem;
-}
-
-/* Two-up cards (Code page, home Projects): each card borrows its row's tracks
-   (image / title + pills / subtitle / description) so side-by-side cards line up
-   and end at the same height */
-@media screen and (min-width: 881px) {
-  .project-grid .project-cell,
-  .project-grid .project-thumb,
-  .design-list .project-thumb{
-    display: grid;
-    grid-row: span 4;
-    grid-template-rows: subgrid;
-    row-gap: 0;
-  }
-
-  .project-grid .project-thumb-img{
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-  }
-
-  .project-grid .project-thumb-meta,
-  .design-list .project-thumb-meta{
-    display: contents;
-  }
-
-  .project-grid .project-thumb-namebox,
-  .design-list .project-thumb-namebox{
-    padding: 0.9rem 1rem 0;
-  }
-
-  /* Half-width cards are narrow: long pill lists wrap instead of running off the edge */
-  .project-grid .project-thumb-tags,
-  .design-list .project-thumb-tags{
-    flex-shrink: 1;
-    max-width: 60%;
-  }
-
-  .project-grid .project-thumb-subrow,
-  .design-list .project-thumb-subrow{
-    padding: 0 1rem;
-  }
-
-  .project-grid .project-thumb-desc,
-  .design-list .project-thumb-desc{
-    padding: 0 1rem 1rem;
-  }
-}
-
-@media screen and (max-width: 880px) {
-  .project-grid{
-    grid-template-columns: 1fr;
-    width: min(720px, 86vw);
-  }
-}
-
-/* ===== Thumbnail card ===== */
-.project-thumb{
-  width: min(720px, 86vw);
-  display: block;
-  text-decoration: none;
-  overflow: hidden;
-  border: 1px solid rgba(var(--fg-rgb), 0.247);
-  background: rgba(var(--bg-rgb), 0.25);
-  backdrop-filter: blur(2px);
-  transition: filter var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out);
-}
-
-.project-thumb-img{
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-.project-thumb-placeholder{
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(var(--fg-rgb), 0.05);
-  border-bottom: 1px dashed rgba(var(--fg-rgb), 0.275);
-  font-family: var(--font-body);
-  font-style: italic;
-  color: rgba(var(--fg-rgb), 0.475);
-}
-
-/* Pirenily's own thumb: solid black until the photobooth-camera image is ready */
-.project-thumb-placeholder--blank{
-  background: #000;
-  border-bottom: none;
-}
-
-.project-thumb-meta{
-  padding: 0.9rem 1rem 1rem;
-}
-
-.project-thumb-namebox{
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 0.75rem;
-}
-
-.project-thumb-title{
-  font-family: var(--font-body);
-  font-style: italic;
-  font-size: 1.2rem;
-  color: rgba(var(--fg-rgb), 0.894);
-}
-
-.project-thumb-tags{
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 0.3rem;
-  flex-shrink: 0;
 }
 
 /* One chip style for every tag on the site (strip cards and case-study heroes): square, with a solid
@@ -382,53 +246,6 @@ a:focus-visible .contact-logo {
 
 :is(.tag-row, .strip-stack) > :is(.tag, .tag-chip){
   margin: 0 -1px -1px 0;
-}
-
-.project-thumb-date{
-  font-family: var(--font-body);
-  font-style: italic;
-  font-size: var(--fs-1);
-  color: rgba(var(--fg-rgb), 0.431);
-  white-space: nowrap;
-}
-
-.project-thumb-subrow{
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 0.75rem;
-  margin-top: 0.25rem;
-}
-
-.project-thumb-subrow .project-thumb-sub{
-  margin-top: 0;
-}
-
-.project-thumb-subrow .project-thumb-date{
-  flex-shrink: 0;
-}
-
-.project-thumb-sub{
-  margin-top: 0.25rem;
-  font-family: var(--font-body);
-  font-style: italic;
-  font-size: var(--fs-body-sm);
-  color: rgba(var(--fg-rgb), 0.647);
-}
-
-.project-thumb-desc{
-  margin-top: 0.35rem;
-  font-family: var(--font-body);
-  font-style: italic;
-  font-size: var(--fs-1);
-  color: rgba(var(--fg-rgb), 0.392);
-}
-
-/* Only link cards (a.project-thumb) are interactive — plain divs (no href) don't blur */
-a.project-thumb:hover,
-a.project-thumb:focus-visible{
-  border-color: rgba(var(--fg-rgb), 0.6);
-  filter: var(--hover-blur);
 }
 
 @font-face {
@@ -535,17 +352,6 @@ footer {
     margin-top: 0.5rem;
 }
 
-.com-footer:hover {
-    background: linear-gradient(45deg, var(--accent), var(--c-strong), var(--accent));
-    background-size: 200%;
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation: gradientHover 2s infinite linear;
-    z-index: 99;
-}
-
-
 .header {
     width: 95%;
     font-family: "BHN Cinema";
@@ -580,7 +386,6 @@ footer {
     text-shadow: 0px 0px 5px rgba(var(--fg-rgb), 1.5);
     background-color: transparent;
 }
-
 
 * {
     outline: none;
@@ -688,7 +493,6 @@ footer {
     filter: grayscale(50%);
 }
 
-
 /* ===== Style Changes on Smaller Screen ===== */
 
 /* Below 881px the finder shows a picture instead of the video; these layers sit on top of it
@@ -716,7 +520,6 @@ footer {
         display: grid;
         flex: auto;
         grid-template-columns: 50% 50%;
-
     }
 
     .nav-item {
@@ -731,7 +534,6 @@ footer {
         background-size: var(--pic) var(--pic);
     }
 
-
     #video-container {
         padding-bottom: 10%;
     }
@@ -739,7 +541,6 @@ footer {
     #background-video {
         display: none;
     }
-
 }
 
 /* ===== Mobile Styles ===== */
@@ -859,42 +660,6 @@ footer {
 
     #background-video {
         display: none;
-    }
-
-    /* ===== Project cards: single-column, reordered title > subtitle > languages > description > date ===== */
-    .project-thumb-meta{
-        display: flex;
-        flex-direction: column;
-    }
-
-    .project-thumb-namebox,
-    .project-thumb-subrow{
-        display: contents;
-    }
-
-    .project-thumb-title{
-        order: 1;
-    }
-
-    .project-thumb-subrow .project-thumb-sub{
-        order: 2;
-        margin-top: 0.5rem;
-    }
-
-    .project-thumb-tags{
-        order: 3;
-        justify-content: flex-start;
-        margin-top: 0.4rem;
-    }
-
-    .project-thumb-desc{
-        order: 4;
-        margin-top: 0.4rem;
-    }
-
-    .project-thumb-subrow .project-thumb-date{
-        order: 5;
-        margin-top: 0.4rem;
     }
 }
 
@@ -1099,7 +864,7 @@ footer {
     from { filter: blur(28px) var(--lightbox-shadow); transform: scale(1.04); }
     to   { filter: blur(0) var(--lightbox-shadow); transform: none; }
 }
-.lightbox-overlay img { filter: var(--lightbox-shadow); }
+.lightbox-overlay img { max-width: 90%; max-height: 90%; filter: var(--lightbox-shadow); }
 .lightbox-overlay img.is-loading { visibility: hidden; }
 .lightbox-overlay img.focus-in { animation: pull-focus var(--dur-3) var(--ease-out); }
 @media (prefers-reduced-motion: reduce) {

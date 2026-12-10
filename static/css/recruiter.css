@@ -299,7 +299,6 @@ body.rc {
     position: absolute;
     inset: 0;
     backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
     transition: transform 700ms var(--rc-ease);
 }
 
@@ -720,7 +719,6 @@ body.rc {
         position: absolute;
         inset: 0;
         outline: none;
-        -webkit-mask-image: linear-gradient(to bottom, transparent, #000 90px, #000 calc(100% - 90px), transparent);
         mask-image: linear-gradient(to bottom, transparent, #000 90px, #000 calc(100% - 90px), transparent);
     }
 
@@ -955,7 +953,6 @@ body.rc {
 
 .rc-stretch-range {
     writing-mode: vertical-lr;
-    -webkit-appearance: none;
     appearance: none;
     position: absolute;
     inset: 0;

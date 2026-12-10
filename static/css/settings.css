@@ -139,7 +139,7 @@ body:not(.rc) p a:hover {
     animation: gradientHover 2s infinite linear;
 }
 
-:root[data-theme="light"] :is(body:not(.rc) p a:hover, .com-footer:hover) {
+:root[data-theme="light"] body:not(.rc) p a:hover {
     background-image: linear-gradient(45deg, var(--yellow), var(--accent), var(--yellow-pastel), var(--accent), var(--yellow));
 }
 
@@ -197,12 +197,6 @@ body:not(.rc) p a:hover {
     filter: grayscale(100%) invert(1);
 }
 
-/* Content that belongs to one view: .easy-only shows in Your view, .mine-only in My view */
-:root[data-mode="mine"] .easy-only,
-:root:not([data-mode="mine"]) .mine-only {
-    display: none !important;
-}
-
 /* ---------- Easy to read ---------- */
 :root[data-mode="easy"] {
     /* Grays lift so body text is comfortable to read */
@@ -230,7 +224,7 @@ body:not(.rc) p a:hover {
     font-size: 1.25rem;
 }
 
-:root[data-mode="easy"] :is(.home-footer-meta, .home-footer-pitch) {
+:root[data-mode="easy"] .home-footer-meta {
     font-size: var(--fs-tiny);
 }
 
@@ -251,11 +245,11 @@ body:not(.rc) p a:hover {
 }
 
 /* Hover: everything but the hovered item dims (no blur) */
-:root[data-mode="easy"] :is(.nav-item-big, .design-list, .project-grid, .strip-grid, .card-grid, .cs-index) > * {
+:root[data-mode="easy"] :is(.nav-item-big, .design-list, .strip-grid, .card-grid, .cs-index) > * {
     transition: opacity 400ms var(--ease-out);
 }
 
-:root[data-mode="easy"] :is(.nav-item-big, .design-list, .project-grid, .strip-grid, .card-grid):hover > :not(:hover) {
+:root[data-mode="easy"] :is(.nav-item-big, .design-list, .strip-grid, .card-grid):hover > :not(:hover) {
     opacity: 0.45;
 }
 
@@ -277,7 +271,7 @@ body:not(.rc) p a:hover {
 }
 
 :root[data-mode="easy"] :is(h1, h2, h3, h4, .page-title, .case-title, .bio-name, .cs-heading, .cs-subheading,
-    .insights-title, .next-case-title, .cta-title, .cs-eyebrow--title, .project-thumb-title, .strip-caption, .nav-header, .header):not(.cs-label) {
+    .insights-title, .next-case-title, .cta-title, .cs-eyebrow--title, .strip-caption, .nav-header, .header):not(.cs-label) {
     font-family: var(--font-head);
     font-weight: 400;
     -webkit-text-stroke: var(--head-stroke) currentColor;
