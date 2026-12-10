@@ -12,17 +12,10 @@
            tags=["Role: UX Designer",
                  "Team: 3 designers + 2 leads",
                  "Timeline: Sep – Dec 2025",
-                 "Tools: Figma, FigJam, HTML/CSS/JS, Cursor",
-                 "Client: 2ft Prosthetics",
-                 "Nonprofit", "Inventory", "Offline-first"]) }}
-<p class="cs-skip"><a href="#solution-1">Skip to solution</a></p>
+                 "Tools: Figma, FigJam, HTML/CSS/JS, Cursor"]) }}
+<p class="cs-skip"><a href="#solution">Skip to solution</a></p>
 
 {{ cs.figure(img('ux', 't4sg/preview.webp'), "2ft inventory system preview", zoom=False) }}
-
-{{ cs.boxes([
-    ("What is 2ft?", "2ft Prosthetics sends donated parts from U.S. manufacturers and clinics to amputees in 10 countries. Most of the work is done by volunteers across time zones, languages and patchy internet."),
-    ("My role", "I owned the view, edit and add component flows, and joined the research with the president, treasurer and three volunteers."),
-], cols=2) }}
 
 {{ cs.stats([
     ("70%", "less cognitive load updating records than on the spreadsheets"),
@@ -33,28 +26,21 @@
 
 {% call cs.body() %}
 
-    {# ===== Context ===== #}
-    {% call cs.section("Context", lead="Collecting parts stopped being the hard part. Tracking them became it.") %}
-    <p>As 2ft grew, fragmented spreadsheets meant volunteers couldn't answer basic questions:</p>
-    <p>
-        1. What do we actually have right now?<br>
-        2. Where is this component stored?<br>
-        3. Has it shipped? Has it been fitted?<br>
-        4. Who donated this, and how do we report impact back?
-    </p>
+    {# ===== Problem ===== #}
+    {% call cs.section("Problem", lead="Collecting parts stopped being the hard part. Tracking them became it.") %}
+    <p>2ft Prosthetics sends donated parts from U.S. manufacturers and clinics to amputees in 10 countries, mostly through volunteers across time zones, languages and patchy internet. As it grew, fragmented spreadsheets meant they couldn't say what they had, where it was, or whether it had shipped.</p>
+    <p class="cs-hmw">How might volunteers always know what's there and what's safe to change, even offline?</p>
     {% endcall %}
 
     {{ cs.figure(img('ux', 't4sg/redes.webp'), "2ft inventory system redesign overview", zoom=False,
                  ar=2.36, crop=True, pos="50% 51%") }}
 
-    {% call cs.section() %}
-    <p class="cs-hmw">How might volunteers always know what's there and what's safe to change, even offline?</p>
-    {% endcall %}
-
-    {# ===== Problems ===== #}
-    {% call cs.section("Problem #1", lead="The same part existed in three places.") %}
-    <p>Multiple sheets, tabs and naming conventions meant no one knew if a part was available, used or misplaced.</p>
-    {% endcall %}
+    {{ cs.boxes([
+        ("The same part existed in three places", "No one knew if a part was available, used or misplaced."),
+        ("You had to already know the system", "Labels and categories were inconsistent and undocumented."),
+        ("Written down, updated later", "Clinics, travel days and storage sites often had no internet."),
+        ("Volunteers were afraid to edit", "It wasn't clear who changed what last, or whether it could be undone."),
+    ], cols=2) }}
 
     {% call cs.row("3", caption="The spreadsheets 2ft ran its inventory on before the redesign.") %}
         {{ cs.card(img('ux', 't4sg/spreadsheets.webp'), "Spreadsheet: general inventory view") }}
@@ -62,21 +48,9 @@
         {{ cs.card(img('ux', 't4sg/sheet3.png'), "Spreadsheet: summary of requested components") }}
     {% endcall %}
 
-    {% call cs.section("Problem #2", lead="You had to already know the system to use it.") %}
-    <p>Labels and categories were inconsistent and undocumented.</p>
-    {% endcall %}
-
-    {% call cs.section("Problem #3", lead="Volunteers wrote it down and updated it later.") %}
-    <p>Clinics, travel days and storage sites often had no internet, so tracking moved to paper.</p>
-    {% endcall %}
-
-    {% call cs.section("Problem #4", lead="Volunteers were afraid to edit.") %}
-    <p>It wasn't clear who changed what last, or whether a change could be undone.</p>
-    {% endcall %}
-
     {# ===== Research ===== #}
-    {% call cs.section("Research", lead="What's really going on?") %}
-    <p>We compared six tools teams already use to track inventory.</p>
+    {% call cs.section("Research", lead="Volunteers think in places, not parts.") %}
+    <p>We compared six inventory tools, then watched 2ft's president, treasurer and three volunteers do real work: their spreadsheets, updates under time pressure, and what happens when Wi-Fi disappears. The question was never "what is this part?" It was "where is it, and can I move it?"</p>
     {% endcall %}
 
     {{ cs.tools([
@@ -87,10 +61,6 @@
         ("Jotform", img('ux', 't4sg/tools/jotform.svg')),
         ("Alma", img('ux', 't4sg/tools/alma.png')),
     ]) }}
-
-    {% call cs.section() %}
-    <p>Then we asked 2ft's president, treasurer and three volunteers to show us real work instead of hypotheticals: screen-shared walkthroughs of their spreadsheets, how updates happen under time pressure, where mistakes creep in, and what happens when Wi-Fi disappears.</p>
-    {% endcall %}
 
     {# §12 Bespoke: Interview Insights explorer #}
     {% call cs.block() %}
@@ -260,12 +230,10 @@
     </div>
     {% endcall %}
 
-    {% call cs.section(lead="Volunteers think in places, not parts.") %}
-    <p>The question in the field was never "what is this part?" It was "where is it, and can I move it?"</p>
+    {# ===== Idea ===== #}
+    {% call cs.section("Idea", lead="Where it is first, what it is second.") %}
+    <p>Offline-first by default, fast entry over perfect data, and a component page that reads in the order a volunteer needs it: a sticky profile, then logistics → technical → manufacturer. We built core reliability first, then traceability, then scale.</p>
     {% endcall %}
-
-    {# ===== Design approach ===== #}
-    {{ cs.section("Design approach", lead="Five principles.") }}
 
     {{ cs.principles([
         ("Clarity", "over completeness"),
@@ -274,10 +242,6 @@
         ("Low load", "for new volunteers"),
         ("Traceability", "over visual overload"),
     ]) }}
-
-    {% call cs.section(lead="Three phases.") %}
-    <p>Phase 1: core reliability (viewing, terminology, editing). Phase 2: traceability (history, comments). Phase 3: scale (add flow, filters).</p>
-    {% endcall %}
 
     {{ cs.figure(img('ux', 't4sg/affmap.webp'), "Impact vs effort matrix") }}
 
@@ -288,14 +252,10 @@
         [("Fitted", "fitted"), ("Returned", "returned")],
     ], "Part lifecycle: donor, then storage, then trip, then fitted or returned") }}
 
-    {% call cs.section(lead="Where it is first, what it is second.") %}
-    <p>The component page reads in four zones, in the order a volunteer needs them: a sticky profile, then logistics → technical → manufacturer.</p>
-    {% endcall %}
-
     {{ cs.figure(img('ux', 't4sg/userflow.webp'), "User flow: View Component") }}
 
-    {% call cs.section(lead="Black and white first.") %}
-    <p>The lo-fi prototypes tested only hierarchy, navigation and density. If a field didn't earn its place, it was cut.</p>
+    {% call cs.section() %}
+    <p>The black and white lo-fi tested only hierarchy, navigation and density. The president pushed for simplicity, so we added collapsible sections, clear save states and a firm split between logistics and technical details.</p>
     {% endcall %}
 
     {{ cs.mockups([
@@ -305,48 +265,31 @@
 
     {{ cs.figure(img('ux', 't4sg/lofi up.webp'), "Lo-fi ideation sketches", ar=2.04, crop=True, pos="50% 61%") }}
 
-    {% call cs.section(lead="The president pushed for simplicity.") %}
-    <p>Hierarchy wasn't visible, there were too many fields at once, edits felt risky, and logistics blended into technical details. Collapsible sections, clear save states and a firm logistics → technical → manufacturer split fixed it.</p>
-    {% endcall %}
-
     {{ cs.compare([
         {"title": "What wasn’t working", "display": False, "points": [
             "The information hierarchy wasn’t visible",
             "Too many fields on screen at once",
             "Edits felt risky, with no clear confirmation",
             "Logistics and technical details blended together",
-            "Sorting by patient hid how components relate to each other",
         ]},
         {"title": "What changed (hi-fi)", "display": False, "points": [
             "Collapsible sections → complexity only when it’s needed",
             "Clear save states → safer changes",
             "Firm separation: logistics → technical → manufacturer",
             "Dropdowns, defaults and helper text → less typing, fewer errors",
-            "A clear step order for adding a component",
         ]},
     ]) }}
 
-    {# ===== Solutions ===== #}
-    {% call cs.section("Solution #1: Where before what", lead="Every part leads with its location.", id="solution-1") %}
-    <p>One record per part, with one ID and a clear status.</p>
+    {# ===== Solution ===== #}
+    {% call cs.section("Solution", lead="Every part leads with its location.", id="solution") %}
+    <p>I owned the view, edit and add component flows. One record per part, with one ID and a clear status; edit history and a preview before saving; standard terms with inline definitions; and visible sync states for when the Wi-Fi drops.</p>
     {% endcall %}
 
-    {{ cs.figure(img('ux', 't4sg/hifi view.webp'), "Hi-fi view component (blue/yellow)") }}
-
-    {% call cs.section("Solution #2: Safe edits", lead="Edit history and a preview before saving.") %}
-    <p>Volunteers can see who changed what and undo it.</p>
-    {% endcall %}
-
-    {{ cs.figure(img('ux', 't4sg/hifi edit.webp'), "Hi-fi edit component inline popup (blue/yellow)") }}
-
-    {% call cs.section("Solution #3: Guardrails on entry", lead="Adding a part uses standard terms with inline definitions.") %}
-    <p>Pick the type first, and its properties follow, so volunteers never guess.</p>
-    {% endcall %}
-
-    {{ cs.figure(img('ux', 't4sg/hifi add.webp'), "Hi-fi add component (blue/yellow)",
-                 caption="(1) View component, (2) Edit component, (3) Add component.") }}
-
-    {{ cs.section("Solution #4: Works offline", lead="Visible sync states, and safe conflict handling on reconnect.") }}
+    {{ cs.mockups([
+        (img('ux', 't4sg/hifi view.webp'), "Hi-fi view component (blue/yellow)"),
+        (img('ux', 't4sg/hifi edit.webp'), "Hi-fi edit component inline popup (blue/yellow)"),
+        (img('ux', 't4sg/hifi add.webp'), "Hi-fi add component (blue/yellow)"),
+    ], caption="(1) View component, (2) Edit component, (3) Add component.") }}
 
     {{ cs.flow([
         ("Saved on device", ""),
@@ -355,10 +298,9 @@
         ("Resolved", ""),
     ], "Sync states: saved on device, then syncing, then conflict, then resolved") }}
 
-    {# ===== Results ===== #}
-    {% call cs.section("Results", lead="70% less cognitive load.") %}
-    <p>All 5 people we interviewed ran the same tasks on the old spreadsheets and on the prototype, thinking aloud. We used two stand-ins for cognitive load: clicks per task and an ease rating after every task.</p>
-    <p>Stakeholders still wanted less typing (autofill, stock images, adding fields on the fly), clear roles for who can edit what, and the type picked first. We flagged open backend questions for the build: whether field management needs its own admin page, and what autofill would pull from.</p>
+    {# ===== Reflection ===== #}
+    {% call cs.section("Reflection", lead="70% less cognitive load.") %}
+    <p>All 5 people we interviewed ran the same tasks on the old spreadsheets and on the prototype, thinking aloud, measured by clicks per task and an ease rating after each. Stakeholders still wanted less typing and clear roles for who can edit what, which we flagged for the build.</p>
     <a href="https://www.figma.com/proto/dWSwmnPwX50N8TKSQIPS5S/Lo-fi---%3E-Hi-fi--Copy-?t=UO7WjHeEBFCJ3JlO-1"
         target="_blank" rel="noopener" class="cta-button">
         <div class="video"><video src="{{ img('ux', 't4sg/preview.mp4') }}" autoplay muted loop playsinline></video></div>
@@ -367,14 +309,11 @@
               "Open Interactive Prototype →") }}
     {% endcall %}
 
-    {% call cs.section("What I'd measure next", label="small", index="Measure next") %}
+    {% call cs.section(lead="What I'd measure next") %}
     <ul>
-        <li><strong>Time to find a part's location:</strong> on the live system against the spreadsheets, since that's the question volunteers ask most.</li>
-        <li><strong>Duplicate records:</strong> how many parts still exist more than once after a few months.</li>
-        <li><strong>Offline edits and sync conflicts:</strong> how many changes are made offline, and how many clash when they sync.</li>
-        <li><strong>Edit confidence:</strong> edits per volunteer per week. If edit anxiety is gone, more people should be updating records, not just the president.</li>
+        <li><strong>Time to find a part's location,</strong> on the live system against the spreadsheets.</li>
+        <li><strong>Offline edits and sync conflicts:</strong> how many changes are made offline, and how many clash.</li>
         <li><strong>Onboarding:</strong> how long a new volunteer takes to make their first correct entry without help.</li>
-        <li><strong>Annual report time:</strong> how long the treasurer takes to build the donor report, against rebuilding it by hand every year.</li>
     </ul>
     {% endcall %}
 

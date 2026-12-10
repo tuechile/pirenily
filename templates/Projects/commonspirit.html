@@ -12,16 +12,10 @@
            tags=["Role: UX Lead",
                  "Team: 1 co-lead, 4 designers",
                  "Timeline: Feb – May 2026",
-                 "Tools: Figma, FigJam, HTML/CSS/JS, Cursor",
-                 "Data dashboard", "Internal tool", "Healthcare"]) }}
-<p class="cs-skip"><a href="#solution-1">Skip to solution</a></p>
+                 "Tools: Figma, FigJam, HTML/CSS/JS, Cursor"]) }}
+<p class="cs-skip"><a href="#solution">Skip to solution</a></p>
 
 {{ cs.figure(img('ux', 'commonspirit/preview.webp'), "CommonSpirit Health redesign preview", zoom=False) }}
-
-{{ cs.boxes([
-    ("What is CommonSpirit?", "The largest nonprofit health system in the U.S., with 138 hospitals in 24 states. Its Community Investment Program (CIP) lends money, mostly below market rate, to groups working on the social causes of poor health."),
-    ("My role", "With a co-lead, I led 4 designers for 12 weeks through to the handoff document. I ran the board interviews, owned the system design, and rebuilt Account and Settings."),
-], cols=2) }}
 
 {{ cs.stats([
     ("~35%", "less time per task (projected from testing)"),
@@ -31,47 +25,33 @@
 
 {% call cs.body() %}
 
-    {# ===== Context ===== #}
-    {% call cs.section("Context", lead="Staff read 50–60 PDFs a year to answer one question.") %}
-    <p>To decide where money goes, staff read each hospital's Community Health Needs Assessment (CHNA). A T4SG tool from the year before existed, but they kept going back to the PDFs.</p>
+    {# ===== Problem ===== #}
+    {% call cs.section("Problem", lead="Staff read 50–60 PDFs a year to answer one question.") %}
+    <p>CommonSpirit is the largest nonprofit health system in the U.S., with 138 hospitals in 24 states. To decide where its Community Investment Program (CIP) lends, staff read each hospital's Community Health Needs Assessment (CHNA). A T4SG tool from the year before existed, but they kept going back to the PDFs.</p>
     <p class="cs-hmw">How might CIP staff compare health priorities across 200+ communities without reading every report?</p>
     {% endcall %}
 
-    {# ===== Problems ===== #}
-    {% call cs.section("Problem #1", lead="There was no way to find one priority across regions.") %}
-    <p>Terms like "access to care" stayed vague.</p>
-    {% endcall %}
-
-    {% call cs.section("Problem #2", lead="Hospitals couldn't see who shared a priority.") %}
-    <p>There was no way to compare communities with each other, or over time.</p>
-    {% endcall %}
-
-    {% call cs.section("Problem #3", lead="The tool went stale between cycles.") %}
-    <p>The reports update every three years, so the data aged in between.</p>
-    {% endcall %}
-
-    {% call cs.section("Problem #4", lead="The dashboard felt \"overwhelming\".") %}
-    <p>Color-heavy and text-heavy, it showed everything at once.</p>
-    {% endcall %}
+    {{ cs.boxes([
+        ("No way to find one priority across regions", "Terms like \"access to care\" stayed vague."),
+        ("Hospitals couldn't see who shared a priority", "There was no way to compare communities with each other, or over time."),
+        ("The tool went stale between cycles", "The reports update every three years, so the data aged in between."),
+        ("The dashboard felt \"overwhelming\"", "Color-heavy and text-heavy, it showed everything at once."),
+    ], cols=2) }}
 
     {# ===== Research ===== #}
-    {% call cs.section("Research", lead="What's really going on?") %}
-    <p>I interviewed 6 board members one on one.</p>
+    {% call cs.section("Research", lead="They didn't need more data. They needed comparisons.") %}
+    <p>I interviewed 6 board members one on one. The old tool answered one hospital at a time. Every question staff actually asked was about more than one.</p>
     {% endcall %}
 
-    {% call cs.section(lead="They didn't need more data. They needed comparisons.") %}
-    <p>The old tool answered one hospital at a time. Every question staff actually asked was about more than one.</p>
-    {% endcall %}
-
-    {# ===== Design approach ===== #}
-    {% call cs.section("Design approach", lead="Ranking every idea by impact and effort.") %}
-    <p>KPI numbers, region maps, comparison charts, batch upload, notes: we ranked them all, which decided what came first and what we left out on purpose.</p>
+    {# ===== Idea ===== #}
+    {% call cs.section("Idea", lead="Four pages, a sidebar, their colors.") %}
+    <p>We ranked every idea (KPI numbers, region maps, comparison charts, batch upload, notes) by impact and effort, which decided what came first and what we left out on purpose.</p>
     {% endcall %}
 
     {{ cs.figure(img('ux', 'commonspirit/impact-effort.webp'),
                  "Impact x Effort prioritization board mapping feature ideas from research") }}
 
-    {% call cs.section(lead="Four pages, a sidebar, their colors.") %}
+    {% call cs.section() %}
     <p>Four pages plus settings didn't fit the old top nav, so it moved to a left sidebar. We swapped the generic theme for CommonSpirit's palette so the tool looked like theirs.</p>
     {% endcall %}
 
@@ -80,28 +60,22 @@
         {{ cs.card(img('ux', 'commonspirit/sidebar-branded.webp'), "The same layout in CommonSpirit's magenta palette", ar=0.918) }}
     {% endcall %}
 
-    {# ===== Solutions ===== #}
-    {{ cs.section("Solution #1: Home", lead="The numbers staff check first, in one place.", id="solution-1") }}
-
-    {{ cs.section("Solution #2: Regional", lead="Many priorities turned out to be shared well beyond one city.") }}
-
-    {{ cs.section("Solution #3: Compare", lead="The CIP team's original ask: one priority, many hospitals.") }}
-
-    {{ cs.section("Solution #4: Trends", lead="We kept the one part of the old tool staff praised most.") }}
-
-    {% call cs.section("My contribution: Design system", lead="I kept the system in one place.", index="Design system") %}
-    <p>The shared component library, the hi-fi rules and the type scale.</p>
+    {# ===== Solution ===== #}
+    {% call cs.section("Solution", lead="One priority, many hospitals.", id="solution") %}
+    <p>With a co-lead, I led 4 designers for 12 weeks through to the handoff document. I owned the system design, and rebuilt Account and Settings.</p>
     {% endcall %}
 
-    {% call cs.row("fit") %}
+    {{ cs.boxes([
+        ("Home", "The numbers staff check first, in one place."),
+        ("Regional", "Many priorities turned out to be shared well beyond one city."),
+        ("Compare", "The CIP team's original ask: one priority, many hospitals."),
+        ("Trends", "We kept the one part of the old tool staff praised most."),
+    ], cols=2) }}
+
+    {% call cs.row("fit", caption="The design system I kept in one place: the shared component library, the hi-fi rules and the type scale.") %}
         {{ cs.card(img('ux', 'commonspirit/ds-library.webp'), "Component library page with dropdowns, toggles, checkboxes and side-nav hover states", ar=0.972) }}
         {{ cs.card(img('ux', 'commonspirit/ds-guidelines.webp'), "High-fidelity prototyping guidelines on layout grid, color, typeface and button sizes", ar=1.893) }}
         {{ cs.card(img('ux', 'commonspirit/ds-typography.webp'), "Typography scale from title to subtitle, next to CommonSpirit's brand type guide", ar=1.639) }}
-    {% endcall %}
-
-    {% call cs.section("My contribution: Account &amp; preferences", lead="From one bare screen to a full settings flow.", index="Account & preferences") %}
-    <p><strong>Account:</strong> profile with role and avatar, plus password, two-factor login and data export. It opens straight from the profile card.</p>
-    <p><strong>Preferences:</strong> default chart colors, contrast, sorting, document sets and geography level. Renamed from "General" once it held all of that.</p>
     {% endcall %}
 
     {{ cs.figure(img('ux', 'commonspirit/redes1.webp'), "CommonSpirit Health redesign, Preferences page",
@@ -110,30 +84,23 @@
     {{ cs.figure(img('ux', 'commonspirit/redes2.webp'), "CommonSpirit Health redesign, Account page",
                  caption="Account opens straight from the profile card, so it's the first settings screen staff see.") }}
 
-    {# ===== Results ===== #}
-    {% call cs.section("Results", lead="About 35% less time per task.") %}
-    <p>All 6 board members worked through the same decisions on the old tool and our redesign while we timed them. This is projected from testing, not from use.</p>
-    <p><strong>Status:</strong> shipped. I wrote the handoff document, and a T4SG engineering team built on it over the summer (backend and a Supabase trial). I wasn't on that build.</p>
+    {# ===== Reflection ===== #}
+    {% call cs.section("Reflection", lead="Being a UX Lead meant teaching, too.") %}
+    <p>All 6 board members worked through the same decisions on the old tool and our redesign while we timed them: about 35% less time per task, projected from testing, not from use. A T4SG engineering team built on my handoff document over the summer.</p>
+    <p>Most of our designers were complete beginners, so I ran workshops on UI principles (Design from a Marketing Perspective, Data Visualization, and more).</p>
     {% endcall %}
 
     {{ cs.figure(img('ux', 'commonspirit/thanks-email.webp'), "Thank-you email from Alex at CommonSpirit to the T4SG team",
                  caption="Thanks Alex and the CommonSpirit team!") }}
 
-    {# ===== Reflection ===== #}
-    {% call cs.section("Reflection", lead="Being a UX Lead meant teaching, too.") %}
-    <p>Most of our designers were complete beginners, so I ran workshops on UI principles (Design from a Marketing Perspective, Data Visualization, and more). Where the nav lives and whether the colors feel like theirs mattered as much as any single screen.</p>
-    {% endcall %}
-
     {{ cs.figure(img('ux', 'commonspirit/berryline.webp'), "Selfie of the design team at a Berryline table",
                  caption="Our Berryline outing right after (missing Grace).") }}
 
-    {% call cs.section("What I'd measure next", label="small", index="Measure next") %}
+    {% call cs.section(lead="What I'd measure next") %}
     <ul>
-        <li><strong>Time to compare one priority across hospitals:</strong> on the live tool, against reading the PDFs by hand. This turns the projected 35% into a real number.</li>
-        <li><strong>PDF fallback:</strong> how often staff still open a CHNA PDF after launch. If it's rare, the tool is doing its job.</li>
-        <li><strong>Which page earns its place:</strong> visits to Home, Regional, Compare and Trends. A page nobody opens is a candidate to cut.</li>
-        <li><strong>Whether defaults are right:</strong> how many people change Preferences. If almost nobody does, the defaults fit; if everyone changes the same one, it should be the default.</li>
-        <li><strong>Staleness:</strong> how old the newest data is when someone opens the tool, between three-year cycles.</li>
+        <li><strong>Time to compare one priority across hospitals,</strong> on the live tool against the PDFs, to turn the projected 35% into a real number.</li>
+        <li><strong>PDF fallback:</strong> how often staff still open a CHNA PDF after launch.</li>
+        <li><strong>Which page earns its place:</strong> visits to Home, Regional, Compare and Trends.</li>
     </ul>
     {% endcall %}
 

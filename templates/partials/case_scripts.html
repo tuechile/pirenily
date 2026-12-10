@@ -140,6 +140,13 @@
         });
     });
 
+    // Wide pages cap a fit row at 80% of the window's height (ux.css); its cards' shapes add up to how wide that is
+    document.querySelectorAll(".cs-shell--wide .split-fit").forEach(row => {
+        const cards = [...row.children];
+        row.style.setProperty("--row-sum", cards.reduce((sum, c) => sum + (parseFloat(c.style.getPropertyValue("--ar")) || 1), 0));
+        row.style.setProperty("--row-n", cards.length);
+    });
+
     // Live sites render at their desktop width and scale to fit the card
     document.querySelectorAll(".media-card--site").forEach(card => {
         const fit = () => card.style.setProperty("--site-scale", card.clientWidth / card.dataset.siteWidth);

@@ -181,11 +181,6 @@ body.rc {
     margin-left: 0;
 }
 
-/* The site footer pads its icons for its own layout; these keep their full size */
-.rc-case-foot .rc-contacts .contact-logo {
-    padding: 0;
-}
-
 /* Case studies in recruiter mode (layout.html): the same header, stuck to the top as the page scrolls */
 .rc-bar {
     position: sticky;
@@ -557,9 +552,12 @@ body.rc {
     justify-content: center;
 }
 
+/* No padding: the site's own .contact-logo pads its icons, and on case studies (border-box sizing) that ate
+   into these 22px and drew them smaller on light Leadership */
 .rc-contacts .contact-logo {
     width: 22px;
     height: 22px;
+    padding: 0;
 }
 
 /* ---------- Right column: plain words, right-aligned; hovering one dims the rest ---------- */
@@ -1438,17 +1436,35 @@ body.rc,
     color: var(--c-lead);
 }
 
-@media (min-width: 1001px) {
+/* Laptops: pinned exactly where base.html puts it (the gutter in, halfway down the window), so it holds
+   still while a swipe slides the column beside it between Leadership and the other recruiter pages */
+@media (min-width: 881px) {
+    .cs-shell.cs-shell--panel {
+        grid-template-columns: var(--rail-w) minmax(0, 1fr);
+    }
+
     .cs-panel {
-        position: sticky;
-        top: var(--rail-top, 8rem);
-        justify-self: center;
+        position: fixed;
+        top: 50%;
+        left: var(--rc-gutter);
+        translate: 0 -50%;
+        z-index: 2;
         width: var(--rail-w);
+    }
+
+    .cs-shell--panel .cs-main {
+        grid-column: 2;
     }
 }
 
-/* Narrower: the panel heads the page, as it does on the other recruiter pages */
-@media (max-width: 1000px) {
+@media (min-width: 1001px) {
+    .cs-shell.cs-shell--panel {
+        grid-template-columns: minmax(var(--rail-w), 1fr) minmax(0, 52rem) minmax(0, 1fr);
+    }
+}
+
+/* Phones: the panel heads the page, as it does on the other recruiter pages */
+@media (max-width: 880px) {
     .cs-panel {
         justify-self: center;
         margin-bottom: var(--s-6);
@@ -1467,11 +1483,7 @@ body.rc,
     inset: 0 0 0 calc(var(--rc-gutter) + 264px);
 }
 
-/* Arriving by a sideways swipe: the page waits off screen on the side it came from (_light.html, swipe.js) */
-html[data-swipe-in="next"] {
-    transform: translateX(100%);
-}
-
-html[data-swipe-in="prev"] {
-    transform: translateX(-100%);
+/* Arriving by a sideways swipe: the middle column waits out of sight until swipe.js slides it in (_light.html) */
+html[data-swipe-in] :is(.rc-roll, .rc-middle, .cs-main) {
+    clip-path: inset(0 0 0 100%);
 }

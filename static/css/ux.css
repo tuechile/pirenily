@@ -1817,6 +1817,57 @@ html {
     width: 100%;
 }
 
+/* Every picture as big as it can be inside that width while staying within 80% of the window's height
+   (portrait shots stop running past the screen); a phone instead gets them at 80% of its width, below */
+.cs-shell--wide .cs-figure {
+    --cs-tall: 80vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.cs-shell--wide .cs-figure > :is(.media-card, .split, .case-mockups) {
+    width: 100%;
+}
+
+.cs-shell--wide .cs-figure > .media-card > img,
+.cs-shell--wide .split:not(.split-fit) .media-card > img {
+    width: auto;
+    max-width: 100%;
+    max-height: var(--cs-tall);
+    margin-inline: auto;
+}
+
+.cs-shell--wide .cs-figure > .media-card--crop > img {
+    width: min(100%, var(--cs-tall) * var(--ar));
+    max-height: none;
+}
+
+.cs-shell--wide .video {
+    width: min(100%, 80vh * 16 / 9);
+    margin-inline: auto;
+}
+
+/* A fit row's height follows its width: capped so the row is no taller than 80% of the window
+   (case_scripts.html adds up the cards' shapes into --row-sum) */
+.cs-shell--wide .cs-figure > .split-fit {
+    max-width: calc(var(--cs-tall) * var(--row-sum, 99) + (var(--row-n, 1) - 1) * var(--seam-gap, var(--s-4)));
+}
+
+.cs-shell--wide .case-mockups .lightboxable {
+    max-height: var(--cs-tall);
+    object-fit: contain;
+}
+
+/* Portrait screens: pictures at 80% of the screen's width */
+@media (orientation: portrait) and (max-width: 1000px) {
+    .cs-shell--wide :is(.cs-figure, .video) {
+        width: 80vw;
+        max-width: 100%;
+        margin-inline: auto;
+    }
+}
+
 @media screen and (min-width: 1001px) {
     .cs-shell--wide {
         container-type: inline-size;
@@ -1837,6 +1888,10 @@ html {
     }
 
     /* Bare screenshots share the width on one line instead of wrapping at 420px */
+    .cs-shell--wide .case-mockups {
+        width: 100%;
+    }
+
     .cs-shell--wide .case-mockups {
         flex-wrap: nowrap;
         align-items: flex-start;
