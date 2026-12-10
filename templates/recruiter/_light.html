@@ -12,5 +12,9 @@
             var still = matchMedia("(prefers-reduced-motion: reduce)").matches || root.dataset.motion === "reduced";
             if (swipe && !still) root.dataset.swipeIn = swipe;
         } catch (e) {}
+        // Only a swipe crosses pages as a view transition (recruiter.css); links keep the loader as before
+        addEventListener("pagereveal", function (e) {
+            if (e.viewTransition && !swipe) e.viewTransition.skipTransition();
+        });
     })();
 </script>

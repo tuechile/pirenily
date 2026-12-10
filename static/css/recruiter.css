@@ -453,6 +453,29 @@ body.rc {
     background: var(--rc-page);
 }
 
+/* View Resume, and the coffee cup beside it (cal.com), in the same ink */
+.rc-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.rc .rc-coffee {
+    display: flex;
+    color: var(--c-title);
+    transition: filter var(--dur-1) var(--ease-out);
+}
+
+.rc-coffee:hover,
+.rc-coffee:focus-visible {
+    filter: var(--hover-blur);
+}
+
+.rc-coffee-icon {
+    width: 30px;
+    height: 30px;
+}
+
 /* ---------- The résumé popup (partials/cv_panel.html, opened by recruiter.js) ----------
    A plain white page over just the middle column, so it reads as its own page with the panel, the
    header and the filters still around it. The sheet scrolls in it; unzoomed, scrolling over the sheet
@@ -1486,4 +1509,32 @@ body.rc,
 /* Arriving by a sideways swipe: the middle column waits out of sight until swipe.js slides it in (_light.html) */
 html[data-swipe-in] :is(.rc-roll, .rc-middle, .cs-main) {
     clip-path: inset(0 0 0 100%);
+}
+
+/* A swipe crosses pages as a view transition (only a swipe: _light.html skips it for links), so the profile
+   panel never blinks: the old page's panel stays up, as it was, while the new page draws its own under it.
+   Nothing fades; the middle column's slide is swipe.js's own. */
+@view-transition {
+    navigation: auto;
+}
+
+.rc-panel {
+    view-transition-name: rc-panel;
+}
+
+::view-transition-group(*),
+::view-transition-old(root),
+::view-transition-new(root),
+::view-transition-old(rc-panel) {
+    animation: none;
+}
+
+::view-transition-new(rc-panel) {
+    animation: rc-panel-hold 400ms step-end;
+}
+
+@keyframes rc-panel-hold {
+    from, to {
+        opacity: 0;
+    }
 }
