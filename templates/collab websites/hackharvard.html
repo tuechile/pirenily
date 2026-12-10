@@ -3,70 +3,85 @@
 
 {% block title %}| HackHarvard{% endblock %}
 
+{% block shell_class %} cs-shell--wide{% endblock %}
+
 {% block case %}
 
-{{ cs.hero("HackHarvard 2026: Hack to the Moon",
-           "Brand, campaign, website and merch for a 500+ participant hackathon at Harvard University.",
+{{ cs.hero("Rebuilding HackHarvard's Brand Identity &amp; Design System",
+           "A new brand, campaign, website and merch for a 500+ hacker weekend, in our first year without MLH behind us.",
            tags=["Role: Director of Design & Engineering",
                  "Team: 6 designers & engineers",
                  "Timeline: Apr – Oct 2026",
-                 "Tools: Figma · Figma Make · Codex · Claude Code"]) }}
+                 "Tools: Figma, Figma Make, Codex, Claude Code",
+                 "Brand", "Campaign", "Web", "Leadership"]) }}
+<p class="cs-skip"><a href="#solution-1">Skip to solution</a></p>
 
 {{ cs.figure(img('design', 'hackharvard/banner.jpg'),
              "Hack to the Moon banner with a domed tower, planets and glowing orbs", zoom=False) }}
 
 {{ cs.boxes([
-    ("Brand", "Redrew the logo from scratch and shipped the identity as one reusable component package for the website, social media and merch."),
-    ("Campaign", "The launch post drew 3.4× last year's interactions, 84–85% of viewers were new to us, and followers grew 30.3%."),
-    ("Leadership", "With a shared tracker, a post went from 3–4 days to 1–2, and questions for direction halved."),
-], title="TL;DR", text="I led a 6-person team that rebuilt HackHarvard's brand and doubled applications, in our first year without MLH promoting us.") }}
+    ("What is HackHarvard?", "A 36-hour undergraduate hackathon at Harvard that brings 500+ students from 30+ universities to campus every October."),
+    ("My role", "As Director of Design &amp; Engineering I led a team of six through the brand, the campaign, the website and everything printed for the weekend. I drew the identity, set direction, and built the tools the team used to ship."),
+], cols=2) }}
+
+{{ cs.stats([
+    ("2×", "total applications"),
+    ("3.4×", "interactions on the launch post"),
+    ("+30.3%", "Instagram followers"),
+], title="Impact") }}
 
 {% call cs.body() %}
 
     {# ===== Context ===== #}
-    {% call cs.section("Context", lead="Known for the Harvard name, not for the hackathon") %}
+    {% call cs.section("Context", lead="For the first time, nobody was promoting us but us.") %}
+    <p>Without MLH, our own feed was how hackers found us. Last year's whole campaign was a single launch post.</p>
+    <p class="cs-hmw">How might a student hackathon stand out next to the big ones, with no MLH behind it?</p>
+    {% endcall %}
+
+    {# ===== Problems ===== #}
+    {% call cs.section("Problem #1", lead="Nobody could read the logo.") %}
+    <p>I either have the choice to revamp and make-up the old logo or entirely create a new one. Since the hackathon is quite iconic in its name, I decided to go with the former one, but when I asked past members what the old mark meant, most couldn't say.</p>
+    {% endcall %}
+
+    {% call cs.section("Problem #2", lead="Every post started from zero.") %}
+    <p>With no system, each post took 3–4 days, and the feed never looked like one event, unable to gauge reactions from already interested hackers.</p>
+    {% endcall %}
+
+    {% call cs.section("Problem #3", lead="The team spent its time asking, not designing.") %}
+    <p>Members asked for direction 4.2 times per asset on average: where to upload, what was due, who it was for.</p>
+    {% endcall %}
+
+    {# ===== Research ===== #}
+    {% call cs.section("Research", lead="What's really going on?") %}
+    <p>I talked to past members and audited the old feed and site.</p>
+    {% endcall %}
+
+    {% call cs.section(lead="Marketing had always been an engineer's side job.") %}
+    <p>We put tech quality first, so the brand was whatever was left over. These weren't three separate problems. The brand had never been designed as a system.</p>
+    {% endcall %}
+
+    {# ===== Design approach ===== #}
+    {% call cs.section("Design approach", lead="Reusable tokens for packages.") %}
+    <p>I built the identity small on purpose (one gradient, two typefaces, one set of shapes) so one component package could feed the site, social posts and print.</p>
     <p>
-        HackHarvard is a 36-hour undergraduate hackathon hosted at Harvard University, bringing more than
-        500 students from 30+ universities to campus each October. As Director of Design &amp; Engineering, I managed
-        promotional campaigns, brand identity, the website and everything printed for the weekend.
-    </p>
-    <p>
-        For years, engineers usually handled marketing, since we put tech quality first. That left little
-        visual consistency and a logo nobody could read. When I asked past members about it, most couldn't
-        say what the old mark was supposed to mean. The board asked me for a complete revamp of the brand,
-        so the event could stand on its own.
-    </p>
-    <p class="cs-hmw">
-        How might a student hackathon stand out next to the big ones, with no MLH behind it?
+        — <strong>Palette:</strong> near-black navy, hot magenta, teal to ocean blue, cream glows, yellow only for the wordmark.
+        <br>— <strong>Signature gradient:</strong> navy → ocean blue → teal → mauve → pink.
+        <br>— <strong>Two typefaces:</strong> Makcasa for display, AV Estiana for body, labels and every number.
     </p>
     {% endcall %}
 
-    {# ===== Branding ===== #}
-    {% call cs.section("Branding and Logo", lead="I redrew the mark from scratch") %}
-    <p>
-        Before any campaign work, the brand itself had to be rebuilt from scratch. The new mark puts the
-        emphasis on the letters H and A, stacked into a single monogram with a small chip-like spark, and
-        a nod to pi and math. I drew it on a grid so it holds its shape from a favicon up to a banner.
-    </p>
-    <p>
-        Around the monogram I built a set of lockups for different jobs. The flat off-season version
-        handles the favicon, official documents and small imprints like post logos. The 2026 version
-        carries the year's theme: utopia, stardust, translucency, the moon and the galaxy.
-    </p>
+    {# ===== Solution 1: the mark ===== #}
+    {% call cs.section("Solution #1: A monogram that holds its shape", lead="H, A, π stacked into one mark drawn on a grid.", id="solution-1") %}
+    <p>It works from a favicon up to a banner, with a flat version for documents and a 2026 version for the theme. A small chip-like spark sits in the mark.</p>
     {% endcall %}
 
-    {% call cs.row("fit", caption="Logo sheet: wordmark studies, the monogram on its construction grid, lockups and usage notes; the off-season mark and how it turns into the 2026 logo.") %}
+    {% call cs.row("fit", caption="Wordmark studies, the monogram on its construction grid, lockups and usage notes; the off-season mark and how it turns into the 2026 logo.") %}
         {{ cs.card(img('design', 'hackharvard/brand-sheet.png'), "Logo sheet with HackHarvard wordmark studies, the HA monogram on a construction grid, stacked lockups, a Hack to the Moon serif wordmark and usage instructions", ar=1.004, zoom=False) }}
         {{ cs.card(img('design', 'hackharvard/brand-evolution.webp'), "Off-season red HA monogram on navy next to the gradient 2026 logo, with keywords and gradient swatches", ar=1.149, zoom=False) }}
     {% endcall %}
 
-    {# ===== Concept ===== #}
-    {% call cs.section("Idea", lead="An ecosystem drifting through deep space") %}
-    <p>
-        <em>Hack to the Moon</em> takes the campus's domes, cupolas, columns and stairs and rebuilds them
-        as glowing gradient geometry among planets, moons and stars. The monogram itself became
-        architecture. In the key art, the H is a tower and the C is a crescent moon.
-    </p>
+    {% call cs.section(lead="The monogram became architecture.") %}
+    <p><em>Hack to the Moon</em> rebuilds the campus's domes, cupolas, columns and stairs as glowing geometry among planets and moons. In the key art, the H is a tower and the C is a crescent moon.</p>
     {% endcall %}
 
     {% call cs.row("fit", caption="Key art and the Hack to the Moon lockups, used on season only for the Instagram profile picture and the website header.") %}
@@ -74,45 +89,19 @@
         {{ cs.card(img('design', 'hackharvard/lockups.webp'), "Four Hack to the Moon lockups pairing the tower-and-crescent monogram with serif and bold wordmarks, plus usage instructions", ar=0.993, zoom=False) }}
     {% endcall %}
 
-    {# ===== System ===== #}
-    {% call cs.section("System", lead="I kept the rules small enough for engineers and designers alike") %}
-    <p>
-        I kept the identity deliberately small so the whole team could produce on-brand work
-        quicker:
-        <br>— <strong>Palette:</strong> near-black navy, a hot magenta accent, teal to ocean blue, cream
-        glows, and yellow only for the wordmark and small highlights.
-        <br>— <strong>Signature gradient:</strong> navy → ocean blue → teal → mauve → pink, used on the
-        monogram, the architecture and the merch.
-        <br>— <strong>Two typefaces, everywhere:</strong> Makcasa for display headlines and the lockup,
-        AV Estiana for body copy, labels, dates and every number.
-    </p>
+    {# ===== Solution 2: the campaign kit ===== #}
+    {% call cs.section("Solution #2: A kit, not a one-off", lead="Every post drew from the same towers, moons and rockets.") %}
+    <p>The launch post got 3.4× last year's interactions (670 → 2,254) and 6.5× the saves (96 → 624). 84–85% of viewers on each post were new to us, up from 64.1%. Followers grew 3,663 → 4,772.</p>
     {% endcall %}
 
-    {# ===== Campaign ===== #}
-    {% call cs.section("Campaign", lead="Redesigned content strategy") %}
-    <p>
-        Last year's whole campaign was a single launch post, and this was our first year without MLH
-        promoting the event, so our own feed was the main way hackers found us. Hence, I decided to be a
-        little more bold with the elements. Every post drew from the same set of towers, moons and rockets,
-        so the feed can be more memorable and eye-striking.
-    </p>
-    {% endcall %}
-
-    {{ cs.stats([
-        ("3.4×", "interactions on the launch post vs. last year's, 670 → 2,254"),
-        ("6.5×", "saves on the launch post, 96 → 624"),
-        ("84–85%", "of viewers on each post were non-followers, up from 64.1%"),
-        ("+30.3%", "Instagram followers, 3,663 → 4,772"),
-    ]) }}
-
-    {% call cs.row("fit", caption="Instagram insights. Left: last year's only post. Then this year's three, launch first. Each drew fewer viewers but far more of them acted: 2.4% of viewers interacted last year, 7.3–9.3% this year.") %}
+    {% call cs.row("fit", caption="Last year's only post, then this year's three. 2.4% of viewers interacted last year, 7.3–9.3% this year.") %}
         {{ cs.card(img('design', 'hackharvard/insights-2025.jpg'), "Instagram insights for last year's launch post: 27,581 viewers, 222 likes, 0 comments, 1 repost, 351 shares, 96 saves, 93 follows", ar=0.591) }}
         {{ cs.card(img('design', 'hackharvard/insights-back.jpg'), "Instagram insights for HackHarvard is back: 24,341 viewers, 934 likes, 6 comments, 23 reposts, 667 shares, 624 saves, 310 follows", ar=0.591) }}
         {{ cs.card(img('design', 'hackharvard/insights-apps.jpg'), "Instagram insights for Hacker applications open: 23,242 viewers, 571 likes, 5 comments, 12 reposts, 823 shares, 428 saves, 146 follows", ar=0.591) }}
         {{ cs.card(img('design', 'hackharvard/insights-moon.jpg'), "Instagram insights for Hack to the Moon: 20,776 viewers, 501 likes, 14 comments, 13 reposts, 541 shares, 443 saves, 112 follows", ar=0.591) }}
     {% endcall %}
 
-    {% call cs.row("fit", caption="Who viewed each post. Left: last year, 64.1% non-followers. Then this year's three: 84.6%, 84.2% and 85%.") %}
+    {% call cs.row("fit", caption="64.1% non-followers last year; 84.6%, 84.2% and 85% this year.") %}
         {{ cs.card(img('design', 'hackharvard/audience-2025.jpg'), "Audience for last year's launch post: 35.9% followers, 64.1% non-followers", ar=0.977) }}
         {{ cs.card(img('design', 'hackharvard/audience-back.jpg'), "Audience for HackHarvard is back: 15.4% followers, 84.6% non-followers", ar=0.977) }}
         {{ cs.card(img('design', 'hackharvard/audience-apps.jpg'), "Audience for Hacker applications open: 15.8% followers, 84.2% non-followers", ar=0.977) }}
@@ -137,22 +126,9 @@
         {{ cs.card(img('design', 'hackharvard/countdown-1week.webp'), "Countdown post: 1 week left, with an already accepted, register now tag beside a domed skyline", ar=0.75) }}
     {% endcall %}
 
-    {# ===== Website ===== #}
-    {% call cs.section("Website", lead="Brand shipped as code") %}
-    <p>
-        I prototyped the site in Figma Make before any visual design. The team then built it as a reusable
-        component package: every color is a design token, the
-        decorations are a shared SVG library, and the same pieces feed social graphics and event
-        materials, 20+ brand assets in all.
-    </p>
-    {% endcall %}
-
-    {{ cs.stats([
-        ("1.45×", "submitted applications, ~1,000 → 1,450"),
-        ("2×", "total applications, ~1,300 → 2,660"),
-    ]) }}
-    {% call cs.section() %}
-    <p>Numbers come from Instagram insights and our application portal. They moved alongside the rebrand, but posting more often helped too, so I don't credit it all to the design. Less measurable: around 7 hackers came up during the weekend to ask for another pin, and others stopped me to praise the website.</p>
+    {# ===== Solution 3: the website ===== #}
+    {% call cs.section("Solution #3: Brand shipped as code", lead="Every color is a token, every decoration a shared SVG.") %}
+    <p>I prototyped the site in Figma Make before any visual design. The team built it as a reusable component package, and the same pieces feed social graphics and event materials: 20+ brand assets in all.</p>
     {% endcall %}
 
     {% call cs.row("fit", caption="Visit us at <a href='https://hhuh.io/' target='_blank' rel='noopener'>hhuh.io</a>!") %}
@@ -169,20 +145,24 @@
         {{ cs.card(img('design', 'hackharvard/site-sponsors.jpg'), "Website Sponsors section with logos in a grid under comets and fireworks", ar=1.6, zoom=False) }}
     {% endcall %}
 
-    {# ===== Merch ===== #}
-    {% call cs.section("Merch", lead="Adapting the system print design") %}
-    <p>
-        The gradient monogram works on screen but not on every material, so each item got its own
-        version: full color for the stickers and the sublimated lanyards, tote (one side carrying the
-        Hack to the Moon artwork, one the monogram), and five flat Pantone spots for the enamel pin.
-        We produced 600 merch sets for the weekend.
-    </p>
+    {# ===== Solution 4: the tracker ===== #}
+    {% call cs.section("Solution #4: A tracker for the team", lead="Questions moved from \"where\" to \"is this good?\"") %}
+    <p>I planned a component tracker with Codex and built it with Claude Code, mid-conversation with a sponsor. Posts went from 3–4 days to 1–2, and direction questions halved, 4.2 → 2.1. Before handing off, I wrote the site's README as a guide for next year's team.</p>
     {% endcall %}
 
-    {{ cs.stats([
-        ("20+", "brand assets from one component package"),
-        ("600", "merch sets"),
-    ]) }}
+    {{ cs.bars([
+        ("Days per post", 4, [("Before", 3.5, "3–4", False), ("With the tracker", 1.5, "1–2", True)]),
+        ("Questions per asset", 4.2, [("Before", 4.2, "4.2", False), ("With the tracker", 2.1, "2.1", True)]),
+    ], "Days per post went from 3–4 to 1–2, and questions per asset from 4.2 to 2.1") }}
+
+    {{ cs.figure(img('design', 'hackharvard/site-team.jpg'),
+                 "Website team section: directors shown as glowing planets above a carousel of organizers",
+                 zoom=False, caption="The site's team section, with directors as planets and organizers as stars.") }}
+
+    {# ===== Solution 5: merch ===== #}
+    {% call cs.section("Solution #5: One mark, many materials", lead="The gradient doesn't print on everything, so each item got its own version.") %}
+    <p>Full color for stickers, lanyards and the tote (one side theme art, one side monogram), five flat Pantone spots for the enamel pin. 600 sets for the weekend.</p>
+    {% endcall %}
 
     {% call cs.row("fit", caption="Sticker sheet; the two tote bags, theme artwork and monogram.") %}
         {{ cs.card(img('design', 'hackharvard/stickers.webp'), "Sticker sheet with six HackHarvard 2026 stickers", ar=0.75, zoom=False) }}
@@ -190,49 +170,43 @@
         {{ cs.card(img('design', 'hackharvard/tote-logo.webp'), "Canvas tote with the gradient HA monogram over HackHarvard 2026 in pink", ar=1, zoom=False) }}
     {% endcall %}
 
-    {% call cs.row("fit", caption="Production proofs: 600 full-color lanyards, printed on both sides; 650 soft enamel pins in five spot colors.") %}
+    {% call cs.row("fit", caption="600 full-color lanyards, printed on both sides; 650 soft enamel pins in five spot colors.") %}
         {{ cs.card(img('design', 'hackharvard/lanyard.webp'), "Lanyard proof: a dark-to-pink strip with planets, HACKHARVARD2026 and Hack to the Moon, shown flat and folded", ar=2.232, zoom=False) }}
         {{ cs.card(img('design', 'hackharvard/pin-proof.webp'), "Enamel pin proof: oval HackHarvard 2026 pin with a rocket, its brass back, the Pantone list and the pin placed on its backing card", ar=1.957, zoom=False) }}
     {% endcall %}
 
-    {# ===== Leading the team ===== #}
-    {% call cs.section("Legacy", lead="Built to outlast the year") %}
-    <p>
-        From April to October I set direction, split the work across six designers and engineers, and
-        kept our output in step with sponsorship, logistics and outreach. Before handing off, I wrote the
-        site's README as a guide for next year's team.
-    </p>
-    <p>
-        I planned an internal component tracker with Codex and built it, and its artifacts, with Claude Code,
-        so both AI agents and teammates can read it. That let members of other teams ship on-brand graphics quickly, for example
-        mid-conversation with a sponsor. Before, the questions were mostly about tracking: where to
-        upload, where the assets were, when something was due and who it was for. After, they were mostly about
-        approving the quality of a design.
-    </p>
-    {% endcall %}
+    {# ===== Results ===== #}
+    {{ cs.section("Results", label="small") }}
 
     {{ cs.stats([
-        ("1–2 days", "average turnaround per post, down from 3–4"),
-        ("4.2 → 2.1", "average questions from members asking for direction on assets"),
+        ("1.45×", "submitted applications, ~1,000 → 1,450"),
+        ("2×", "total applications, ~1,300 → 2,660"),
     ]) }}
 
-    {{ cs.figure(img('design', 'hackharvard/site-team.jpg'),
-                 "Website team section: directors shown as glowing planets above a carousel of organizers",
-                 size="lg", zoom=False, caption="The site's team section, with directors as planets and organizers as stars.") }}
+    {% call cs.section() %}
+    <p>Numbers come from Instagram insights and our application portal. They moved alongside the rebrand, but posting more often helped too, so I don't credit it all to the design.</p>
+    {% endcall %}
 
     {# ===== Reflection ===== #}
-    {% call cs.section("Reflection", lead="What I'd do differently") %}
-    <p>
-        You can see it in the numbers: total applications doubled, but submitted applications only rose
-        1.45×. Plenty of people started an application and never finished it. We put most of our posting
-        into the launch, then went quiet while the team worked on logistics and merch behind the scenes,
-        so nothing reminded people to come back.
-    </p>
-    <p>
-        Next time I'd set up the design system much earlier, so posting doesn't stop when the event work
-        piles up. Then I'd keep a steady rhythm of at least one or two posts a month, with countdown posts
-        near the deadline to remind people to finish.
-    </p>
+    {{ cs.section("Reflection", lead="Twice the people started. Not twice the people finished.") }}
+
+    {{ cs.bars([
+        ("Applications", 2660, [("Last year, started", 1300, "~1,300", False), ("Last year, submitted", 1000, "~1,000", False),
+                                ("This year, started", 2660, "2,660", True), ("This year, submitted", 1450, "1,450", True)]),
+    ], "Applications: last year about 1,300 started and 1,000 submitted; this year 2,660 started and 1,450 submitted") }}
+
+    {% call cs.section() %}
+    <p>We put most of our posting into the launch, then went quiet while we worked on logistics, so nothing reminded people to come back. Next time I'd set up the system earlier and keep one or two posts a month, with countdown posts near the deadline. Around 7 hackers came up asking for another pin, and others stopped me to praise the website, so I'll take that :)!</p>
+    {% endcall %}
+
+    {% call cs.section("What I'd measure next", label="small", index="Measure next") %}
+    <ul>
+        <li><strong>Completion rate by week:</strong> what share of started applications get submitted, and whether it jumps after countdown posts.</li>
+        <li><strong>Which post brought each applicant:</strong> a separate link per post, so the bio link stops hiding where people came from.</li>
+        <li><strong>Returning hackers:</strong> how many 2026 applicants apply again in 2027, as a sign the brand stuck.</li>
+        <li><strong>Reuse by next year's team:</strong> how many of the 20+ assets they ship without redrawing, and whether turnaround stays at 1–2 days without me.</li>
+        <li><strong>Questions per asset:</strong> keep tracking it, to see if the tracker still works once the team changes.</li>
+    </ul>
     {% endcall %}
 
 {% endcall %}

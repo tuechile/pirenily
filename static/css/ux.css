@@ -834,8 +834,6 @@ html {
 }
 
 /* Small uppercase label used for kickers, eyebrows, meta labels and panel titles */
-.cs-kicker,
-.cs-eyebrow,
 .cs-label,
 .cs-facts dt {
     font-family: var(--font-body);
@@ -981,12 +979,6 @@ html {
     padding-bottom: var(--s-7);
     margin-bottom: var(--s-6);
     border-bottom: 1px solid var(--hairline);
-}
-
-.cs-hero-top {
-    display: flex;
-    justify-content: space-between;
-    gap: var(--s-4);
 }
 
 .case-title {
@@ -1268,20 +1260,14 @@ html {
     margin-top: var(--s-6);
 }
 
-.cs-eyebrow {
-    display: flex;
-    gap: var(--s-3);
-    margin-bottom: var(--s-4);
-}
-
-/* A section label set at heading size, standing in for the heading (Lo-Fi, Hi-Fi) */
-.cs-eyebrow.cs-eyebrow--title {
-    margin-bottom: var(--s-5);
-    font-size: var(--fs-heading);
-    font-style: normal;
-    line-height: 1.2;
-    text-transform: uppercase;
-    color: var(--text-primary);
+/* The line straight under a heading: the organization under it, a course and date, a chapter's theme */
+.cs-sub {
+    margin: 0 0 var(--s-4);
+    font-family: var(--font-body);
+    font-size: var(--fs-2);
+    font-style: italic;
+    line-height: 1.6;
+    color: var(--text-secondary);
 }
 
 .cs-heading {
@@ -1729,7 +1715,6 @@ html {
 
 .next-case-title {
     display: block;
-    margin-top: var(--s-3);
     font-size: var(--fs-heading);
     line-height: 1.2;
     color: var(--text-primary);
@@ -1814,4 +1799,188 @@ html {
 .nav-hidden :is(.navigator, .rc-bar) {
     transform: translateY(-100%);
     pointer-events: none;
+}
+
+/* =========================================================
+   Wide media (the rebuilt case studies: shell_class " cs-shell--wide").
+   Text keeps its reading width; pictures, rows, videos and live sites grow to about 80vw,
+   centred in the room right of the rail. The column sizes below repeat the shell's grid
+   (rail-w | 52rem | 1fr, gaps clamp(2rem, 5vw, 5rem)) so the media can find the rail's edge.
+   ========================================================= */
+.cs-shell--wide .media-card,
+.cs-shell--wide .cs-figure .split,
+.cs-shell--wide .case-mockups {
+    max-width: none;
+}
+
+.cs-shell--wide .video {
+    width: 100%;
+}
+
+@media screen and (min-width: 1001px) {
+    .cs-shell--wide {
+        container-type: inline-size;
+        --cs-gap: clamp(2rem, 5vw, 5rem);
+        --cs-col: min(52rem, 100cqw - 2 * var(--cs-gap) - var(--rail-w));
+        --cs-side: max(var(--rail-w), (100cqw - 2 * var(--cs-gap) - var(--cs-col)) / 2);
+        /* From a gap past the rail's right edge to the shell's right edge */
+        --cs-room: calc(100cqw - var(--cs-side) / 2 - var(--rail-w) / 2 - var(--s-5));
+        --cs-wide: min(80vw, var(--cs-room));
+        --cs-wide-left: calc(var(--rail-w) / 2 - var(--cs-side) / 2 + var(--s-5) - var(--cs-gap) + (var(--cs-room) - var(--cs-wide)) / 2);
+    }
+
+    .cs-shell--wide :is(.cs-figure, .video) {
+        width: var(--cs-wide);
+        max-width: none;
+        margin-left: var(--cs-wide-left);
+        margin-right: 0;
+    }
+
+    /* Bare screenshots share the width on one line instead of wrapping at 420px */
+    .cs-shell--wide .case-mockups {
+        flex-wrap: nowrap;
+        align-items: flex-start;
+        margin: 0;
+    }
+
+    .cs-shell--wide .case-mockups .lightboxable {
+        flex: 1 1 0;
+        max-width: none;
+    }
+}
+
+/* "Skip to solution" under the hero */
+.cs-skip {
+    margin: var(--s-4) 0 0;
+    font-size: var(--fs-small);
+    font-style: italic;
+}
+
+.cs-skip a {
+    color: var(--text-secondary);
+    text-decoration: underline;
+    text-decoration-color: var(--hairline-strong);
+    text-underline-offset: 3px;
+}
+
+/* "What I'd measure next" and other plain lists */
+.cs-prose ul {
+    margin: 0;
+    padding-left: var(--s-4);
+    list-style: "— ";
+}
+
+/* ----- Bar chart (cs.bars): thin bars on a hairline track, values in text ink ----- */
+.cs-bars {
+    display: grid;
+    grid-template-columns: repeat(var(--cols, 1), minmax(0, 1fr));
+    gap: var(--s-6);
+}
+
+.cs-bars-group .cs-label {
+    margin-bottom: var(--s-3);
+}
+
+.cs-bar {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr) 4.5rem;
+    align-items: center;
+    gap: var(--s-3);
+    padding: var(--s-2) 0;
+    font-family: var(--font-body);
+    font-size: var(--fs-body-sm);
+    color: var(--text-secondary);
+}
+
+.cs-bar-track {
+    border-bottom: 1px solid var(--hairline);
+}
+
+.cs-bar-track span {
+    display: block;
+    width: calc(var(--v) * 100%);
+    height: 0.5rem;
+    background: rgba(var(--fg-rgb), 0.35);
+}
+
+.cs-bar--now .cs-bar-track span {
+    background: var(--accent);
+}
+
+.cs-bar-value {
+    color: var(--text-primary);
+}
+
+/* ----- Flow (cs.flow): hairline boxes joined by arrows; a fork stacks its boxes ----- */
+.cs-flow {
+    display: flex;
+    align-items: center;
+    gap: var(--s-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.cs-flow-step {
+    position: relative;
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: var(--s-2);
+}
+
+.cs-flow-step + .cs-flow-step::before {
+    content: "→";
+    position: absolute;
+    top: 50%;
+    left: calc(-1 * var(--s-5));
+    width: var(--s-5);
+    transform: translateY(-50%);
+    text-align: center;
+    color: var(--accent-text);
+}
+
+.cs-flow-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--s-1);
+    min-height: 4.5rem;
+    padding: var(--s-3);
+    border: 1px solid var(--hairline-strong);
+    font-family: var(--font-body);
+}
+
+.cs-flow-name {
+    font-size: var(--fs-2);
+    color: var(--text-primary);
+}
+
+.cs-flow-status {
+    font-size: var(--fs-small);
+    font-style: italic;
+    color: var(--text-tertiary);
+}
+
+@media screen and (max-width: 666px) {
+    .cs-bars {
+        grid-template-columns: 1fr;
+    }
+
+    .cs-bar {
+        grid-template-columns: 5.5rem minmax(0, 1fr) 4rem;
+    }
+
+    .cs-flow {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .cs-flow-step + .cs-flow-step::before {
+        content: "↓";
+        top: calc(-1 * var(--s-5));
+        left: 0;
+        width: 100%;
+        transform: none;
+    }
 }

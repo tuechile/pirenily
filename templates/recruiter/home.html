@@ -252,7 +252,8 @@
         }
 
         section.addEventListener("wheel", function (e) {
-            if (track.hidden) return;
+            // Sideways is a swipe to the next page (swipe.js), not the roll
+            if (track.hidden || e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
             e.preventDefault();
             if (hush) {
                 clearTimeout(hushTimer);

@@ -5,5 +5,12 @@
         function light() { root.dataset.mode = "easy"; root.dataset.theme = "light"; root.dataset.font = "sans"; }
         light();
         document.addEventListener("pirenily:settings", light);
+        // Arriving by a sideways swipe (swipe.js): start off screen on the side it came from, then slide in
+        try {
+            var swipe = sessionStorage.getItem("swipe");
+            sessionStorage.removeItem("swipe");
+            var still = matchMedia("(prefers-reduced-motion: reduce)").matches || root.dataset.motion === "reduced";
+            if (swipe && !still) root.dataset.swipeIn = swipe;
+        } catch (e) {}
     })();
 </script>

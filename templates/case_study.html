@@ -17,7 +17,12 @@
     <div class="progress-bar" id="progressBar"></div>
 </div>
 
-<div class="cs-shell{% block shell_class %}{% endblock %}">
+{# Light (recruiter) Leadership: the recruiter pages' profile panel stands where the rail is #}
+{% set rc_panel = recruiter and request.endpoint == "involvement" %}
+<div class="cs-shell{% if rc_panel %} cs-shell--panel{% endif %}{% block shell_class %}{% endblock %}">
+    {% if rc_panel %}
+    <aside class="cs-panel rc">{% include "recruiter/_panel.html" %}</aside>
+    {% else %}
     {# Section index: filled by case_scripts.html from every section with a heading #}
     <aside class="cs-rail" aria-label="Sections">
         {% if nav_section == "projects" %}
@@ -29,6 +34,7 @@
         {% endif %}
         <ol class="cs-index" id="csIndex"></ol>
     </aside>
+    {% endif %}
 
     <article class="cs-main">
         {% block case %}{% endblock %}
@@ -37,12 +43,10 @@
         <nav class="case-pager" aria-label="More case studies">
             {% if prev_case %}
             <a class="next-case" href="{{ prev_case.url }}">
-                <span class="cs-kicker">Previous case study</span>
                 <span class="next-case-title">← {{ prev_case.title }}</span>
             </a>
             {% endif %}
             <a class="next-case next-case--next" href="{{ next_case.url }}">
-                <span class="cs-kicker">Next case study</span>
                 <span class="next-case-title">{{ next_case.title }} →</span>
             </a>
         </nav>
@@ -50,6 +54,16 @@
     </article>
 </div>
 
+{% if rc_panel %}
+{# What the panel needs from recruiter/base.html: the veil its hovers write on, the résumé popup, the hover pictures #}
+<div class="rc cs-panel-extras">
+    <div class="rc-veil" aria-hidden="true" hidden><span></span></div>
+    {% include "partials/cv_panel.html" %}
+    <div class="rc-pop-layer" aria-hidden="true"></div>
+    <div class="rc-cursor" aria-hidden="true" hidden></div>
+</div>
+<script src="/static/recruiter.js?v={{ asset_v }}"></script>
+{% endif %}
 {% include "partials/case_scripts.html" %}
 {% block case_scripts %}{% endblock %}
 

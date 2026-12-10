@@ -6,15 +6,21 @@
 {% block case %}
 
 {{ cs.hero("Where am I on campus?",
-           "I'm currently active in HackHarvard (6 months), HPAIR (1 year), Office for the Arts (1 year) and Tech for Social Good (1 year). Previously, I was in WorldMUN and HUDC.",
-           eyebrow="Overview",
+           "The student organizations I'm part of at Harvard, and what I do in each.",
            tags=["HackHarvard: Director of Design & Engineering", "Office for the Arts: Student Content Creator",
                  "HPAIR: Director of Internal Relations"]) }}
 
 {% call cs.body() %}
 
+    {% call cs.section() %}
+    <p>
+        I'm currently active in HackHarvard (6 months), HPAIR (1 year), Office for the Arts (1 year) and Tech for
+        Social Good (1 year). Previously, I was in WorldMUN and HUDC.
+    </p>
+    {% endcall %}
+
     {# ===== HackHarvard ===== #}
-    {% call cs.section("HackHarvard", lead="Director of Design & Engineering", meta="April–October 2026",
+    {% call cs.section("HackHarvard", sub="Director of Design &amp; Engineering", meta="April–October 2026",
                        links=[("instagram", "https://www.instagram.com/hhuh.hackathon/"),
                               ("linkedin", "https://www.linkedin.com/company/hackharvard/"),
                               ("x", "https://x.com/Hack_Harvard"),
@@ -53,8 +59,8 @@
     {% endcall %}
 
     {# ===== Office for the Arts ===== #}
-    {% call cs.section("Office for the Arts", lead="Student Content Creator",
-                       meta="Harvard Office for the Arts · September 2025–present",
+    {% call cs.section("Office for the Arts", sub="Student Content Creator",
+                       meta="Harvard Office for the Arts<br>September 2025–present",
                        links=[("instagram", "https://www.instagram.com/harvard_arts/"),
                               ("website", "https://ofa.fas.harvard.edu/")]) %}
     <p>
@@ -85,8 +91,8 @@
     {% endcall %}
 
     {# ===== HPAIR ===== #}
-    {% call cs.section("HPAIR", lead="Director of Internal Relations",
-                       meta="Harvard Project for Asian and International Relations · previously Multimedia Associate",
+    {% call cs.section("HPAIR", sub="Director of Internal Relations",
+                       meta="Harvard Project for Asian and International Relations<br>Previously Multimedia Associate",
                        links=[("instagram", "https://www.instagram.com/officialhpair/"),
                               ("facebook", "https://www.facebook.com/official.hpair"),
                               ("linkedin", "https://www.linkedin.com/company/harvard-project-for-asian-and-international-relations-hpair-/"),

@@ -30,16 +30,14 @@
 {% endmacro %}
 
 
-{# §1 Hero. Tags written "Label: value" become the meta grid (values split on " + " and " · ");
-   plain tags stay chips. meta is the date line on the right. #}
-{% macro hero(title, subtitle=None, tags=[], eyebrow=None, meta=None, href=None, subtitle_size="sm") %}
+{# §1 Hero. Tags written "Label: value" become the meta grid (values split onto lines at " + ");
+   plain tags stay chips. meta is the date, shown first in the meta grid as Timeline.
+   subtitle: one plain sentence saying what the thing is, ending with a period. #}
+{% macro hero(title, subtitle=None, tags=[], meta=None, href=None) %}
 {% set facts, chips = [], [] %}
+{% if meta %}{% set _ = facts.append("Timeline: " ~ meta) %}{% endif %}
 {% for tag in tags %}{% set _ = (facts if ": " in tag else chips).append(tag) %}{% endfor %}
 <header class="cs-hero" data-index="{{ title|striptags }}">
-    <div class="cs-hero-top">
-        <p class="cs-kicker">{{ (eyebrow or "Case study")|safe }}</p>
-        {% if meta %}<p class="cs-kicker cs-hero-date">{{ meta|safe }}</p>{% endif %}
-    </div>
     <h1 class="case-title">
         {% if href %}<a href="{{ href }}" target="_blank" rel="noopener noreferrer">{{ title|safe }}</a>{% else %}{{ title|safe }}{% endif %}
     </h1>
@@ -55,7 +53,7 @@
         {% set label, value = fact.split(": ", 1) %}
         <div>
             <dt>{{ label|safe }}</dt>
-            {% for line in value.replace(" · ", " + ").split(" + ") %}<dd>{{ line|safe }}</dd>{% endfor %}
+            {% for line in value.split(" + ") %}<dd>{{ line|safe }}</dd>{% endfor %}
         </div>
         {% endfor %}
     </dl>
@@ -64,18 +62,19 @@
 {% endmacro %}
 
 
-{# §2 Section — heading is the eyebrow (and rail entry), lead is the big line under it.
-   index: the rail label when it should differ from the heading (long headings, or a renamed eyebrow).
-   label: how the heading shows. None (old pages): eyebrow over the lead, or the heading alone as the big line.
-          "small": the eyebrow only, lead under it if given. "title": the eyebrow at heading size.
-          "none": no eyebrow, just the lead; the section still gets its rail entry. #}
-{% macro section(heading=None, lead=None, index=None, meta=None, links=[], label=None) %}
-{% set show_eyebrow = heading and label != "none" and (lead or label) %}
-{% set big = lead or (heading if not label else None) %}
+{# §2 Section — heading is the section's rail entry, lead is the big line shown for it.
+   No small label sits above the big line: without a lead, the heading itself is the big line.
+   index: the rail label when it should differ from the heading.
+   sub: a line straight under the big line, for what the heading says that the lead doesn't
+        (the organization over a role, the course and date over a film's title).
+   label="none": no big line from the heading; the section still gets its rail entry. #}
+{% macro section(heading=None, lead=None, index=None, meta=None, links=[], label=None, id=None, sub=None) %}
+{% set big = lead or (heading if label != "none" else None) %}
 <section class="cs-section{% if not heading %} cs-section--cont{% endif %}"
+    {%- if id %} id="{{ id }}"{% endif %}
     {%- if heading %} data-index="{{ index or heading|striptags }}"{% endif %}>
-    {% if show_eyebrow %}<p class="cs-eyebrow{% if label == 'title' %} cs-eyebrow--title{% endif %}">{{ heading|safe }}</p>{% endif %}
-    {% if big %}<h2 class="cs-heading{% if meta or links %} cs-heading--org{% endif %}">{{ big|safe }}</h2>{% endif %}
+    {% if big %}<h2 class="cs-heading{% if sub or meta or links %} cs-heading--org{% endif %}">{{ big|safe }}</h2>{% endif %}
+    {% if sub %}<p class="cs-sub">{{ sub|safe }}</p>{% endif %}
     {% if meta or links %}{{ org(meta, links) }}{% endif %}
     {% if caller %}<div class="cs-prose">{{ caller() }}</div>{% endif %}
 </section>
@@ -106,8 +105,8 @@
 {# §3 Chapter #}
 {% macro chapter(heading, theme=None, poem=None) %}
 <div class="cs-block cs-chapter" data-index="{{ heading|striptags }}">
-    {% if theme %}<p class="cs-eyebrow">{{ theme|safe }}</p>{% endif %}
-    <h2 class="cs-heading">{{ heading|safe }}</h2>
+    <h2 class="cs-heading{% if theme %} cs-heading--org{% endif %}">{{ heading|safe }}</h2>
+    {% if theme %}<p class="cs-sub">{{ theme|safe }}</p>{% endif %}
     {% if poem %}<p class="gradient-poem">{{ poem|safe }}</p>{% endif %}
 </div>
 {% endmacro %}
@@ -196,8 +195,7 @@
     <div class="split{% if flow %} split-flow{% endif %}">
         {{ card(src, alt, size) }}
         <div class="cs-prose">
-            {% if heading %}<p class="cs-eyebrow">{{ heading|safe }}</p>{% endif %}
-            {% if lead %}<h3 class="cs-subheading">{{ lead|safe }}</h3>{% endif %}
+            {% if lead or heading %}<h3 class="cs-subheading">{{ (lead or heading)|safe }}</h3>{% endif %}
             {{ caller() }}
         </div>
     </div>
@@ -333,6 +331,49 @@
 {% macro note(title, text) %}
 <div class="cs-block">
     <p class="cs-note"><strong>{{ title|safe }}</strong><br>{{ text|safe }}</p>
+</div>
+{% endmacro %}
+
+
+{# Bar chart — groups: list of (title, max, rows); rows: (name, value, shown, now). Bars in a group share
+   the scale max; now=True draws the bar in the accent. label is the chart's text alternative. #}
+{% macro bars(groups, label, caption=None) %}
+<div class="cs-block">
+    <div class="cs-bars" role="img" aria-label="{{ label }}" style="--cols: {{ groups|length }}">
+        {% for title, max, rows in groups %}
+        <div class="cs-bars-group">
+            <p class="cs-label">{{ title|safe }}</p>
+            {% for name, value, shown, now in rows %}
+            <div class="cs-bar{% if now %} cs-bar--now{% endif %}" style="--v: {{ value / max }}">
+                <span class="cs-bar-name">{{ name|safe }}</span>
+                <span class="cs-bar-track"><span></span></span>
+                <span class="cs-bar-value">{{ shown|safe }}</span>
+            </div>
+            {% endfor %}
+        </div>
+        {% endfor %}
+    </div>
+    {% if caption %}{{ img_caption(caption, fig=True) }}{% endif %}
+</div>
+{% endmacro %}
+
+
+{# Flow — steps left to right: (name, status), or a list of them for a fork at that step #}
+{% macro flow(steps, label, caption=None) %}
+<div class="cs-block">
+    <ol class="cs-flow" aria-label="{{ label }}">
+        {% for step in steps %}
+        <li class="cs-flow-step">
+            {% for name, status in ([step] if step[0] is string else step) %}
+            <div class="cs-flow-box">
+                <span class="cs-flow-name">{{ name|safe }}</span>
+                {% if status %}<span class="cs-flow-status">{{ status|safe }}</span>{% endif %}
+            </div>
+            {% endfor %}
+        </li>
+        {% endfor %}
+    </ol>
+    {% if caption %}{{ img_caption(caption, fig=True) }}{% endif %}
 </div>
 {% endmacro %}
 

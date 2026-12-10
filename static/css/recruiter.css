@@ -1423,3 +1423,55 @@ body.rc,
         text-align: left;
     }
 }
+
+/* ---------- Light Leadership: this panel stands where the case-study rail is (case_study.html) ---------- */
+.cs-shell--panel {
+    --rail-w: 240px;
+}
+
+/* body.rc's type, which this page's body doesn't carry */
+.cs-panel {
+    align-self: start;
+    font-family: var(--font-sans);
+    font-size: var(--fs-tiny);
+    line-height: 1.45;
+    color: var(--c-lead);
+}
+
+@media (min-width: 1001px) {
+    .cs-panel {
+        position: sticky;
+        top: var(--rail-top, 8rem);
+        justify-self: center;
+        width: var(--rail-w);
+    }
+}
+
+/* Narrower: the panel heads the page, as it does on the other recruiter pages */
+@media (max-width: 1000px) {
+    .cs-panel {
+        justify-self: center;
+        margin-bottom: var(--s-6);
+    }
+}
+
+@media (max-width: 880px) {
+    .cs-panel {
+        text-align: center;
+    }
+}
+
+/* The veil covers the page right of the panel, where base.html's middle column would be */
+.cs-panel-extras .rc-veil {
+    position: fixed;
+    inset: 0 0 0 calc(var(--rc-gutter) + 264px);
+}
+
+/* Arriving by a sideways swipe: the page waits off screen on the side it came from (_light.html, swipe.js) */
+html[data-swipe-in="next"] {
+    transform: translateX(100%);
+}
+
+html[data-swipe-in="prev"] {
+    transform: translateX(-100%);
+}

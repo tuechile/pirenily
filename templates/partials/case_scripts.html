@@ -23,6 +23,7 @@
         const shell = document.querySelector(".cs-shell");
         const railTop = shell.getBoundingClientRect().top + window.scrollY + parseFloat(getComputedStyle(shell).paddingTop);
         shell.style.setProperty("--rail-top", railTop + "px");
+        if (!list) return;   // light Leadership: the profile panel instead of the rail
         const hero = document.querySelector(".cs-hero");
         const sections = [...document.querySelectorAll("[data-index]")].filter(el => el !== hero);
         const links = sections.map((sec, i) => {

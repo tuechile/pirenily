@@ -77,6 +77,7 @@
     <script src="{{ url_for('static', filename='fire.js') }}?v={{ asset_v }}"></script>
     {% if recruiter %}
     <script src="{{ url_for('static', filename='reveal.js') }}?v={{ asset_v }}"></script>
+    {% if request.endpoint == "involvement" %}<script src="{{ url_for('static', filename='swipe.js') }}?v={{ asset_v }}"></script>{% endif %}
     {% endif %}
 </body>
 

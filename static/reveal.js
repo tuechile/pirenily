@@ -4,7 +4,7 @@
     if (document.documentElement.dataset.motion === "reduced") return;
 
     var EASE = "cubic-bezier(.5, 1, .89, 1)";
-    var SKIP = ".rc-bar, .rc-panel, .rc-words, .rc-stretch, .rc-veil, .rc-cursor, .rc-pop-layer, .progress-wrap, script, style, template";
+    var SKIP = ".rc-bar, .rc-panel, .cs-panel, .cs-panel-extras, .rc-words, .rc-stretch, .rc-veil, .rc-cursor, .rc-pop-layer, .progress-wrap, script, style, template";
     var waiting = [];
 
     // Split a page into blocks: anything over 40% of the screen tall with children is opened up instead

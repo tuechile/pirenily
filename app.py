@@ -26,7 +26,7 @@ IMAGE_FOLDERS = {
 
 # Cache-busting version appended to local CSS/JS URLs (?v=...).
 # Bump on every change so browsers fetch fresh assets.
-ASSET_VERSION = "376"
+ASSET_VERSION = "382"
 
 GALLERY_IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".gif", ".webp"}
 
@@ -545,7 +545,7 @@ RECRUITER_PROJECTS = [
      "desc": "Crests, posters and goods for HPAIR, IVMUN and HUDC.",
      "img": ("design", "merch/hpair-crest.webp"), "alt": "HCONF crest", "note": "",
      "previews": ("design", ["merch/aconf-poster.webp", "merch/hconf-sketch.png", "merch/ivmun-placards.webp", "merch/hudc-the-game-shirt.webp"])},
-    {"href": "/projects/involvement", "title": "Campus Involvement", "role": "Director of Design & Engineering · Student Content Creator · Director of Internal Relations", "tags": [], "chips": ["Team Leadership", "Campaign Strategy", "Social Analytics", "Event Marketing"],
+    {"href": "/projects/involvement", "title": "Campus Involvement", "role": "Director of Design & Engineering, Student Content Creator, Director of Internal Relations", "tags": [], "chips": ["Team Leadership", "Campaign Strategy", "Social Analytics", "Event Marketing"],
      "desc": "Three Harvard organizations, with a measured result for each.",
      "img": ("design", "hackharvard/poster-apps.jpg"), "alt": "HackHarvard 2026 poster announcing that hacker applications are open", "note": "",
      "previews": ("design", ["hackharvard/poster-moon.jpg", "merch/hpair-crest.webp", "hackharvard/lanyard.webp"])},
