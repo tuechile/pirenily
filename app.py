@@ -26,7 +26,7 @@ IMAGE_FOLDERS = {
 
 # Cache-busting version appended to local CSS/JS URLs (?v=...).
 # Bump on every change so browsers fetch fresh assets.
-ASSET_VERSION = "369"
+ASSET_VERSION = "370"
 
 GALLERY_IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".gif", ".webp"}
 
@@ -48,7 +48,6 @@ ILLUSTRATION_ORDER = [
 
 GALLERIES = {
     "illustration": {"folder": "illustration", "section": "Personal", "sort": ILLUSTRATION_ORDER},
-    "portal": {"folder": "portal", "section": "Personal"},
     "street": {"folder": "street", "section": "Personal"},
     "superface": {"folder": "self", "section": "Personal"},
     "olympics": {"folder": "olympics", "section": "Design", "natural_height": True},
@@ -606,7 +605,7 @@ RECRUITER_PLAY = [
     {"title": "Video essays", "cat": "essays", "when": "May 2025", "at": 202505, "href": "/play/essays",
      "desc": "A list of possible video essays I might create.", "previews": ("other", ["coming-soon.webp"])},
     {"title": "The Portal", "cat": "essays", "when": "Discontinued in 2021", "at": 202100, "href": "/play/portal",
-     "desc": "A collection of poems and short stories.", "previews": ("portal", None)},
+     "desc": "A collection of poems and short stories.", "previews": None},
     {"title": "Illustrations", "cat": "art", "when": "Delayed after 2022", "at": 202200, "href": "/play/illustration",
      "desc": "My journey in the world of drawing cartoons (2018-2024).", "previews": ("illustration", None)},
 ]
@@ -650,7 +649,8 @@ PAGES = {
     "fysemr": ("/play/fysemr", "personal websites/fysemr.html"),
     "essays": ("/play/essays", "personal websites/essays.html"),
     "illustration": ("/play/illustration", None),
-    "portal": ("/play/portal", None),
+    # Blank until it becomes an interactive poem
+    "portal": ("/play/portal", "personal websites/portal.html"),
     "street": ("/play/street", None),
     "superface": ("/play/superface", None),
     # Only the recruiter nav links here; for now it is locked and points to the Pirenily essay
