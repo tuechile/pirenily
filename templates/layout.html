@@ -75,6 +75,9 @@
     </script>
     <script src="{{ url_for('static', filename='nav.js') }}?v={{ asset_v }}"></script>
     <script src="{{ url_for('static', filename='fire.js') }}?v={{ asset_v }}"></script>
+    {% if recruiter %}
+    <script src="{{ url_for('static', filename='reveal.js') }}?v={{ asset_v }}"></script>
+    {% endif %}
 </body>
 
 </html>

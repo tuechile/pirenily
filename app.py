@@ -26,7 +26,7 @@ IMAGE_FOLDERS = {
 
 # Cache-busting version appended to local CSS/JS URLs (?v=...).
 # Bump on every change so browsers fetch fresh assets.
-ASSET_VERSION = "370"
+ASSET_VERSION = "376"
 
 GALLERY_IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".gif", ".webp"}
 
@@ -221,7 +221,7 @@ SEARCH_INDEX = [
                 "stickers", "sticker", "pin", "t shirt", "shirt"]),
     ("/projects/olympics", ["olympics", "cnn olympics", "olympic", "hoi thao", "cnn hoi thao", "team logos"]),
     ("/projects/recit", ["recit", "recit film studio", "film studio", "hanoi"]),
-    ("/projects/highlander", ["highlander", "cnn english club", "english club", "cec", "cec oscar", "oscar", "short film",
+    ("https://www.facebook.com/share/1JcoowJujo/", ["highlander", "cnn english club", "english club", "cec", "cec oscar", "oscar", "short film",
                      "film", "matcha"]),
     ("https://www.facebook.com/official.ivmun", ["ivmun", "model un", "model united nations", "mun",
                                                  "vietnam model united nations", "conference"]),
@@ -334,7 +334,7 @@ PM_PASSWORD_HASH = os.environ.get("PM_PASSWORD_HASH", "")
 RECRUITER_LINK = os.environ.get("RECRUITER_LINK", "")
 DESIGN_LINK = os.environ.get("DESIGN_RECRUITER_LINK", "")
 PROJECTS_COOKIE = "projects_key"
-GATED_PROJECTS = {"hackharvard", "merch", "involvement", "olympics", "recit", "highlander", "t4sg",
+GATED_PROJECTS = {"hackharvard", "merch", "involvement", "olympics", "recit", "t4sg",
                   "commonspirit", "cs171", "pirenily"}
 
 # The résumé, in both views: a Word file opened in Google Docs (anyone with the link can view).
@@ -561,7 +561,7 @@ RECRUITER_PROJECTS = [
      "desc": "Led design with a team of 7 for a conference of over 1,000 people.",
      "img": ("art_direction", "ivmun-cover.webp"), "alt": "IVMUN 2023 banner: the title over red-green mountains, a crescent moon and a geometric tower", "note": "",
      "previews": ("art_direction", ["ivmun-quarter.webp", "ivmun-banner.webp", "ivmun-header.webp", "ivmun-storm.webp"])},
-    {"href": "/projects/highlander", "title": "CNN English Club: Highlander", "role": "Director", "tags": [], "chips": ["Directing", "Short Film", "Storyboarding"],
+    {"href": "https://www.facebook.com/share/1JcoowJujo/", "title": "CNN English Club: Highlander", "role": "Director", "tags": [], "chips": ["Directing", "Short Film", "Storyboarding"],
      "desc": "A short film production team for CEC Oscar, a film event of CNN English Club.",
      "img": ("art_direction", "highlander.jpg"), "alt": "Highlander short film", "note": "",
      "previews": ("art_direction", ["poster.jpg"])},
@@ -640,7 +640,6 @@ PAGES = {
     "cs171": ("/projects/cs1710", "Projects/cs171.html"),
     "hackharvard": ("/projects/hackharvard", "collab websites/hackharvard.html"),
     "merch": ("/projects/merch", "collab websites/merch.html"),
-    "highlander": ("/projects/highlander", "collab websites/highlander.html"),
     "recit": ("/projects/recit", "collab websites/recit.html"),
     "involvement": ("/projects/involvement", "involvement.html"),
     "olympics": ("/projects/olympics", None),
@@ -768,13 +767,18 @@ def pirenily():
 # Old flat addresses (/t4sg, /afvs, ...) moved under /projects/ and /play/; send them along
 OLD_PAGE_PATHS = {name: section for section, names in (
     ("projects", ["t4sg", "commonspirit", "cs1710", "pirenily", "hackharvard", "merch", "involvement",
-                  "olympics", "recit", "highlander"]),
+                  "olympics", "recit"]),
     ("play", ["illustration", "portal", "street", "superface", "afvs", "gifafvs", "fysemr", "essays"]),
 ) for name in names}
 
 for _name, _section in OLD_PAGE_PATHS.items():
     app.add_url_rule(f"/{_name}", f"old_{_name}",
                      lambda _to=f"/{_section}/{_name}": redirect(_to, code=301))
+
+# The Highlander (Matcha) page is gone; its film lives on Facebook now
+HIGHLANDER_URL = "https://www.facebook.com/share/1JcoowJujo/"
+for _old in ("/projects/highlander", "/highlander"):
+    app.add_url_rule(_old, f"gone_{_old.strip('/').replace('/', '_')}", lambda: redirect(HIGHLANDER_URL, code=301))
 
 
 @app.route("/projects")
