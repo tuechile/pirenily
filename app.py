@@ -16,33 +16,17 @@ import urllib.request
 from datetime import datetime, timedelta
 
 app = Flask(__name__)
-app.secret_key = "change-this-to-a-long-random-string"  # required for sessions
 
-# Maps a stable logical name (used in templates) to the actual on-disk folder
-# under static/asset/images/. Rename or move a folder on disk, update it here
-# once, and every template that references it via img()/gallery_images()
-# keeps working.
+# Names used in templates (img()/gallery_images()) for folders under static/asset/images/ whose
+# path differs; any other name is the folder itself.
 IMAGE_FOLDERS = {
-    "about": "about",
-    "afvs": "afvs",
-    "design": "design",
     "art_direction": "art direction",
-    "client": "client",
-    "fish": "fish",
-    "illustration": "illustration",
     "olympics": "client/olympics",
-    "other": "other",
-    "portal": "portal",
-    "processing": "processing",
-    "recit": "recit",
-    "self": "self",
-    "street": "street",
-    "ux": "ux",
 }
 
 # Cache-busting version appended to local CSS/JS URLs (?v=...).
 # Bump on every change so browsers fetch fresh assets.
-ASSET_VERSION = "367"
+ASSET_VERSION = "368"
 
 GALLERY_IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".gif", ".webp"}
 
@@ -57,7 +41,7 @@ ILLUSTRATION_ORDER = [
     "illustration-17.webp", "illustration-07.webp", "illustration-12.webp",
     "22.5.20.jpg", "illustration-10.webp", "illustration-05.webp",
     "illustration-08.webp", "15.4.20.jpg", "illustration-16.webp",
-    "illustration-13.png", "illustration-09.webp", "illustration-14.webp",
+    "illustration-13.webp", "illustration-09.webp", "illustration-14.webp",
     "illustration-20.webp", "illustration-03.webp", "illustration-01.webp",
     "illustration-11.webp", "illustration-15.webp",
 ]
@@ -70,25 +54,10 @@ GALLERIES = {
     "olympics": {"folder": "olympics", "section": "Design", "natural_height": True},
 }
 
-# Templates that live under templates/Projects/ instead of at the templates
-# root, keyed by the short "finder" name used elsewhere in this file.
-PROJECT_TEMPLATES = {
-    "cs171": "Projects/cs171.html",
-    "t4sg": "Projects/2ft.html",
-    "commonspirit": "Projects/commonspirit.html",
-    "pirenily": "Projects/pirenily.html",
-}
-
 
 def render_gallery(name):
     config = {"sort": "name", "natural_height": False, **GALLERIES[name]}
     return render_template("gallery.html", **config)
-
-
-def render_sub_page(name, folder):
-    if name in GALLERIES:
-        return render_gallery(name)
-    return render_template(f"{folder}/{name}.html")
 
 
 def _date_sort_key(filename):
@@ -104,13 +73,8 @@ def _date_sort_key(filename):
     return (1, -datetime(year, month, day).toordinal(), stem)
 
 
-# Which top-nav item a page belongs to, so the nav can mark "you are here".
-NAV_SECTIONS = {
-    "about": ["about"],
-    "code": ["code"],
-    "play": ["play"],
-    "projects": ["projects"],
-}
+# Top-nav items, so the nav can mark "you are here" from the first part of the path
+NAV_SECTIONS = {"about", "code", "play", "projects"}
 
 
 def _last_updated():
@@ -153,8 +117,7 @@ def inject_site_info():
 @app.context_processor
 def inject_nav_section():
     page = request.path.strip("/").split("/")[0]
-    section = next((name for name, pages in NAV_SECTIONS.items() if page in pages), None)
-    return dict(nav_section=section)
+    return dict(nav_section=page if page in NAV_SECTIONS else None)
 
 
 # Short fingerprint per static file, so an image's URL changes only when the image does.
@@ -171,14 +134,8 @@ def _file_hash(path):
     return _file_hashes[path]
 
 
-# Photos that have a web-sized copy, with the original's size when the copy was made
-try:
-    with open(os.path.join(app.static_folder, "asset", "images", "_web", "manifest.json")) as f:
-        WEB_IMAGES = json.load(f)
-except (OSError, ValueError):
-    WEB_IMAGES = {}
-
-# Small copies for places that show photos tiny (tools/web_images.py, THUMB_FOLDERS), same check
+# Small copies for places that show photos tiny (tools/web_images.py), with the original's size
+# when the copy was made
 try:
     with open(os.path.join(app.static_folder, "asset", "images", "_thumb", "manifest.json")) as f:
         THUMB_IMAGES = json.load(f)
@@ -203,19 +160,16 @@ def cache_static(response):
 
 @app.context_processor
 def inject_image_helper():
-    def img(folder, filename="", original=False, thumb=False):
+    def img(folder, filename="", thumb=False):
         real_folder = IMAGE_FOLDERS.get(folder, folder)
         rel = f"{real_folder}/{filename}"
         path = f"asset/images/{rel}".rstrip("/")
         full = os.path.join(app.static_folder, path)
         if not filename or not os.path.isfile(full):
             return url_for("static", filename=path)
-        # Big photos have a web-sized copy (tools/web_images.py); a replaced original skips its stale copy
+        # A replaced original skips its stale thumbnail
         if thumb and THUMB_IMAGES.get(rel) == os.path.getsize(full):
             path = f"asset/images/_thumb/{rel}"
-            full = os.path.join(app.static_folder, path)
-        elif not original and WEB_IMAGES.get(rel) == os.path.getsize(full):
-            path = f"asset/images/_web/{rel}"
             full = os.path.join(app.static_folder, path)
         return url_for("static", filename=path, v=_file_hash(full))
 
@@ -231,8 +185,6 @@ def inject_image_helper():
         if isinstance(sort, list):
             listed = [f for f in sort if f in files]
             return listed + sorted(set(files) - set(listed), key=_date_sort_key)
-        if sort == "date_desc":
-            return sorted(files, key=_date_sort_key)
         return sorted(files)
 
     def previews(folder, files=None, limit=8):
@@ -362,7 +314,7 @@ def find_page(query):
 # Make a hash with:
 #   python3 -c "from werkzeug.security import generate_password_hash as g; print(g('the password', method='pbkdf2:sha256:260000'))"
 # The cookie keeps what the visitor typed (or the link) and is re-checked on every visit, so it
-# can't be forged from the (public) secret_key, and changing a value retires old visits.
+# can't be forged, and changing a value retires old visits.
 def _load_env_file(path=os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env")):
     try:
         with open(path) as f:
@@ -424,25 +376,23 @@ def current_cv_url():
     return DESIGN_CV_URL if design_track() else CV_URL
 
 
-def access_level(key=None):
-    """'cv' for the full password, 'projects' for the projects-only one, else None."""
-    kind = key_kind(key)
-    return "cv" if kind in ("design", "pm") else kind
+def has_cv():
+    """The recruiter keys open the résumé too; the projects-only password doesn't."""
+    return key_kind() in ("design", "pm")
 
 
 def projects_unlocked():
-    return access_level() is not None
+    return key_kind() is not None
 
 
 @app.context_processor
 def inject_projects_unlocked():
-    level = access_level()
     cv = None
-    if level == "cv" and recruiter_mode():
+    if has_cv() and recruiter_mode():
         cv = {"url": None, "page": True}
-    elif level == "cv":
+    elif has_cv():
         cv = {"url": current_cv_url() or None, "page": cv_file_id() is not None}
-    return dict(projects_unlocked=level is not None, cv=cv)
+    return dict(projects_unlocked=projects_unlocked(), cv=cv)
 
 
 def cv_file_id(url=None):
@@ -486,7 +436,7 @@ for _url in (CV_URL, DESIGN_CV_URL):
 
 @app.route("/cv.pdf")
 def cv_pdf():
-    if access_level() != "cv":
+    if not has_cv():
         abort(404)
     url = _cv_export_url() or abort(404)
     cached = _cv_pdf.get(url)
@@ -576,30 +526,30 @@ RECRUITER_PROJECTS = [
     {"href": "/projects/t4sg", "title": "T4SG × 2ft Prosthetics", "role": "UX Designer", "tags": ["selected", "uiux"], "chips": ["Figma", "User Interviews", "Affinity Mapping", "User Flows", "Lo-fi → Hi-fi", "Usability Testing"],
      "desc": "An offline-first inventory system for 2ft Prosthetics' volunteers across 10 countries. Delivered as a tested hi-fi prototype.",
      "img": ("ux", "t4sg/preview.webp"), "alt": "T4SG × 2ft inventory system preview", "note": "SUPER DETAILED",
-     "previews": ("ux", ["t4sg/hifi view.webp", "t4sg/hifi add.webp", "t4sg/userflow.png", "t4sg/affmap.png"])},
+     "previews": ("ux", ["t4sg/hifi view.webp", "t4sg/hifi add.webp", "t4sg/userflow.webp", "t4sg/affmap.webp"])},
     {"href": "/projects/hackharvard", "title": "HackHarvard 2026: Hack to the Moon", "role": "Director of Design & Engineering", "tags": ["selected", "brand"], "chips": ["Brand Identity", "Campaign Design", "Web Design", "Figma Make", "Merch Design", "Team Leadership"],
      "desc": "Led a team of 6 on the brand, campaign, website and merch for a 500+ participant hackathon. Applications doubled.",
      "img": ("design", "hackharvard/logo-thumb.png"), "alt": "HackHarvard logo in red on black", "note": "DETAILED AND NUMBERS",
-     "previews": ("design", ["hackharvard/poster-moon.jpg", "hackharvard/site-about.jpg", "hackharvard/site-tracks.jpg", "hackharvard/stickers.png"])},
+     "previews": ("design", ["hackharvard/poster-moon.jpg", "hackharvard/site-about.jpg", "hackharvard/site-tracks.jpg", "hackharvard/stickers.webp"])},
     {"href": "/projects/commonspirit", "title": "T4SG × CommonSpirit Health", "role": "UX Lead", "tags": ["selected", "uiux"], "chips": ["Project Management", "Stakeholder Interviews", "Figma", "Prototyping", "Data Visualization"],
      "desc": "12 weeks rebuilding CommonSpirit Health's internal tool for comparing community health needs across 200+ communities. Shipped.",
      "img": ("ux", "commonspirit/preview.webp"), "alt": "T4SG × CommonSpirit Health redesign preview", "note": "LEAD, LESS DETAILED",
-     "previews": ("ux", ["commonspirit/redes1.webp", "commonspirit/redes2.webp", "commonspirit/impact-effort.png"])},
+     "previews": ("ux", ["commonspirit/redes1.webp", "commonspirit/redes2.webp", "commonspirit/impact-effort.webp"])},
     {"href": "/projects/cs1710", "title": "The Story of Unicode", "role": "Developer & Designer", "tags": ["selected"], "chips": ["D3.js", "JavaScript", "Data Visualization", "Prototyping", "Think-aloud Testing"],
      "desc": "A scroll-driven data story for non-technical readers, our CS 1710 final as a team of two. Live, and both think-aloud testers got the main message.",
      "img": ("ux", "cs171/preview.gif"), "alt": "Visualization: A Unicode Story", "note": "DETAILED, FUN",
-     "previews": ("ux", ["cs171/hifi overview.png", "cs171/hifi time.png", "cs171/hifi emoji.png", "cs171/map_q.png"])},
+     "previews": ("ux", ["cs171/hifi overview.webp", "cs171/hifi time.webp", "cs171/hifi emoji.webp", "cs171/map_q.webp"])},
     {"href": "/projects/pirenily", "title": "Pirenily", "role": "Designer & Developer", "tags": [], "chips": ["Python", "Flask", "Jinja2", "HTML", "CSS", "JavaScript"],
      "desc": "How I built this website. Hardcoded, and every visual element is drawn by me ^v^ (not the fonts).",
      "img": ("other", "coming-soon.webp"), "alt": "Coming soon: an arched doorway with a key, a moon and a river", "note": "", "previews": None},
     {"href": "/projects/merch", "title": "Merch Compilations", "role": "Designer", "tags": ["brand"], "chips": ["Merch Design", "Print Design", "Illustration", "Adobe Creative Suite"],
      "desc": "Crests, posters and goods for HPAIR, IVMUN and HUDC.",
-     "img": ("design", "merch/hpair-crest.png"), "alt": "HCONF crest", "note": "",
-     "previews": ("design", ["merch/aconf-poster.png", "merch/hconf-sketch.png", "merch/ivmun-placards.webp", "merch/hudc-the-game-shirt.webp"])},
+     "img": ("design", "merch/hpair-crest.webp"), "alt": "HCONF crest", "note": "",
+     "previews": ("design", ["merch/aconf-poster.webp", "merch/hconf-sketch.png", "merch/ivmun-placards.webp", "merch/hudc-the-game-shirt.webp"])},
     {"href": "/projects/involvement", "title": "Campus Involvement", "role": "Director of Design & Engineering · Student Content Creator · Director of Internal Relations", "tags": [], "chips": ["Team Leadership", "Campaign Strategy", "Social Analytics", "Event Marketing"],
      "desc": "Three Harvard organizations, with a measured result for each.",
      "img": ("design", "hackharvard/poster-apps.jpg"), "alt": "HackHarvard 2026 poster announcing that hacker applications are open", "note": "",
-     "previews": ("design", ["hackharvard/poster-moon.jpg", "merch/hpair-crest.png", "hackharvard/lanyard.webp"])},
+     "previews": ("design", ["hackharvard/poster-moon.jpg", "merch/hpair-crest.webp", "hackharvard/lanyard.webp"])},
     {"href": "/projects/olympics", "title": "CNN Olympics", "role": "Commissioned Designer", "tags": ["brand"], "chips": ["Logo Design", "Brand Identity", "Illustration"],
      "desc": "Commissioned team logos for CNN Hội Thao.",
      "img": ("olympics", "6Artboard.webp"), "alt": "CNN Olympics team logos", "note": "",
@@ -684,17 +634,33 @@ def home():
     return redirect(url)
 
 
-@app.route("/projects/t4sg")
-def t4sg():
-    return render_template(PROJECT_TEMPLATES["t4sg"])
+# Pages that only show a template, or a gallery from GALLERIES (None), keyed by endpoint
+PAGES = {
+    "t4sg": ("/projects/t4sg", "Projects/2ft.html"),
+    "commonspirit": ("/projects/commonspirit", "Projects/commonspirit.html"),
+    "cs171": ("/projects/cs1710", "Projects/cs171.html"),
+    "hackharvard": ("/projects/hackharvard", "collab websites/hackharvard.html"),
+    "merch": ("/projects/merch", "collab websites/merch.html"),
+    "highlander": ("/projects/highlander", "collab websites/highlander.html"),
+    "recit": ("/projects/recit", "collab websites/recit.html"),
+    "involvement": ("/projects/involvement", "involvement.html"),
+    "olympics": ("/projects/olympics", None),
+    "afvs": ("/play/afvs", "personal websites/afvs.html"),
+    "gifafvs": ("/play/gifafvs", "personal websites/gifafvs.html"),
+    "fysemr": ("/play/fysemr", "personal websites/fysemr.html"),
+    "essays": ("/play/essays", "personal websites/essays.html"),
+    "illustration": ("/play/illustration", None),
+    "portal": ("/play/portal", None),
+    "street": ("/play/street", None),
+    "superface": ("/play/superface", None),
+    # Only the recruiter nav links here; for now it is locked and points to the Pirenily essay
+    "writing": ("/writing", "recruiter/writing.html"),
+}
+
+for _endpoint, (_path, _template) in PAGES.items():
+    app.add_url_rule(_path, _endpoint, lambda t=_template, n=_endpoint: render_template(t) if t else render_gallery(n))
 
 
-@app.route("/projects/commonspirit")
-def commonspirit():
-    return render_template(PROJECT_TEMPLATES["commonspirit"])
-
-
-# ---- your existing routes ----
 @app.route("/about")
 def about():
     if recruiter_mode():
@@ -725,35 +691,6 @@ def play():
         return render_template("recruiter/play.html", items=RECRUITER_PLAY)
     return render_template("personal.html")
 
-# Only the recruiter nav links here; for now it is locked and points to the Pirenily essay
-@app.route("/writing")
-def writing():
-    return render_template("recruiter/writing.html")
-
-@app.route("/play/illustration")
-def illustration():
-    return render_gallery("illustration")
-
-@app.route("/play/portal")
-def portal():
-    return render_gallery("portal")
-
-@app.route("/play/street")
-def street():
-    return render_gallery("street")
-
-@app.route("/play/superface")
-def superface():
-    return render_gallery("superface")
-
-@app.route("/play/afvs")
-def afvs():
-    return render_template("personal websites/afvs.html")
-
-@app.route("/play/gifafvs")
-def gifafvs():
-    return render_template("personal websites/gifafvs.html")
-
 # Clips that live in Google Drive. Drive refuses <video> requests from other
 # sites, so they're streamed through here (Range passed along so seeking works).
 DRIVE_VIDEOS = {
@@ -778,42 +715,6 @@ def drive_video(name):
     passed = {k: upstream.headers[k] for k in ("Content-Length", "Content-Range") if upstream.headers.get(k)}
     passed.update({"Accept-Ranges": "bytes", "Cache-Control": "public, max-age=86400"})
     return Response(chunks(), status=upstream.status, mimetype="video/mp4", headers=passed)
-
-@app.route("/play/fysemr")
-def fysemr():
-    return render_template("personal websites/fysemr.html")
-
-@app.route("/play/essays")
-def essays():
-    return render_template("personal websites/essays.html")
-
-@app.route("/projects/highlander")
-def highlander():
-    return render_template("collab websites/highlander.html")
-
-@app.route("/projects/recit")
-def recit():
-    return render_template("collab websites/recit.html")
-
-@app.route("/projects/olympics")
-def olympics():
-    return render_gallery("olympics")
-
-@app.route("/projects/hackharvard")
-def hackharvard():
-    return render_template("collab websites/hackharvard.html")
-
-@app.route("/projects/merch")
-def merch():
-    return render_template("collab websites/merch.html")
-
-@app.route("/projects/involvement")
-def involvement():
-    return render_template("involvement.html")
-
-@app.route("/projects/cs1710")
-def cs171():
-    return render_template(PROJECT_TEMPLATES["cs171"])
 
 @app.route("/find")
 def find():
@@ -861,7 +762,7 @@ def pirenily():
     voice_on = False
     path = os.path.join(app.static_folder, "asset", "audio", "pirenily-essay.mp3")
     narration = url_for("static", filename="asset/audio/pirenily-essay.mp3", v=_file_hash(path)) if voice_on and os.path.isfile(path) else None
-    return render_template(PROJECT_TEMPLATES["pirenily"], narration=narration, commit_weeks=commit_weeks())
+    return render_template("Projects/pirenily.html", narration=narration, commit_weeks=commit_weeks())
 
 
 # Old flat addresses (/t4sg, /afvs, ...) moved under /projects/ and /play/; send them along

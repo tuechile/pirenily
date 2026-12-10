@@ -44,8 +44,8 @@
                  ar=2.36, crop=True, pos="50% 51%") }}
 
     {% call cs.row("3", caption="The spreadsheets 2ft ran its inventory on before the redesign.") %}
-        {{ cs.card(img('ux', 't4sg/spreadsheets.png'), "Spreadsheet: general inventory view") }}
-        {{ cs.card(img('ux', 't4sg/sheet2.png'), "Spreadsheet: component tracking tab") }}
+        {{ cs.card(img('ux', 't4sg/spreadsheets.webp'), "Spreadsheet: general inventory view") }}
+        {{ cs.card(img('ux', 't4sg/sheet2.webp'), "Spreadsheet: component tracking tab") }}
         {{ cs.card(img('ux', 't4sg/sheet3.png'), "Spreadsheet: summary of requested components") }}
     {% endcall %}
 
@@ -265,7 +265,7 @@
     {% call cs.block() %}
     <h3 class="cs-subheading">Feature decisions by impact × effort</h3>
     <div class="split split-center">
-        {{ cs.card(img('ux', 't4sg/affmap.png'), "Impact vs effort matrix", "sm") }}
+        {{ cs.card(img('ux', 't4sg/affmap.webp'), "Impact vs effort matrix", "sm") }}
         {{ cs.rollout([
             ("Phase 1", "Core Inventory Reliability", "Simple viewing, terminology, edit component."),
             ("Phase 2", "Deeper Traceability", "Edit history, comments, richer categorization."),
@@ -277,7 +277,7 @@
     {{ cs.section("Contribution", lead="I owned how a volunteer views, edits and adds a component",
                   index="My Contribution") }}
 
-    {% call cs.media_text(img('ux', 't4sg/userflow.png'), "User flow: View Component",
+    {% call cs.media_text(img('ux', 't4sg/userflow.webp'), "User flow: View Component",
                           lead="Where it is first, what it is second", flow=True) %}
     <p>
         The component page answers "where is it and what state is it in?" first (logistics), and only
