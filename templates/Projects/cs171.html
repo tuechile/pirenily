@@ -32,7 +32,7 @@
 {% call cs.body() %}
 
     {# ===== Context ===== #}
-    {% call cs.section("Context", lead="Most people only notice Unicode when it breaks.") %}
+    {% call cs.section("Problem", lead="Most people only notice Unicode when it breaks.") %}
     <p>It works so well that nobody thinks about it. Our job was to make everyone in CS 1710 notice it, including people who’d never heard the word “encoding”.</p>
     <p>
         Our three goals:
@@ -44,7 +44,7 @@
     {% endcall %}
 
     {# ===== Problems ===== #}
-    {% call cs.section("Problem #1", lead="Our first idea had no data.") %}
+    {% call cs.section(lead="Our first idea had no data.") %}
     <p>We started with typography drifting into a monoculture: about ten fonts behind over 60% of web text. The web font numbers from 2015 to 2024 were rich, but there was almost nothing on how people feel about fonts.</p>
     {% endcall %}
 
@@ -54,11 +54,11 @@
         (img('ux', 'cs171/map_q.webp'), "Exploration map of guiding questions"),
     ]) }}
 
-    {% call cs.section("Problem #2", lead="The audience had never heard of encoding.") %}
+    {% call cs.section(lead="The audience had never heard of encoding.") %}
     <p>Every chart had to make sense to a non-technical reader without boring the people who knew.</p>
     {% endcall %}
 
-    {% call cs.section("Problem #3", lead="Emoji change across platforms, and nobody sees it.") %}
+    {% call cs.section(lead="Emoji change across platforms, and nobody sees it.") %}
     <p>The same emoji looks different on an iPhone and an Android, but you never see the two next to each other.</p>
     {% endcall %}
 
@@ -79,7 +79,7 @@
     {% endcall %}
 
     {# ===== Design approach ===== #}
-    {% call cs.section("Design approach", lead="A start, a twist, an ending.") %}
+    {% call cs.section("Idea", lead="A start, a twist, an ending.") %}
     <p>ASCII → Unicode → emoji → writing systems. The twist: emoji are Unicode too. Our rule: if we couldn’t explain a chart in one sentence, it needed a better label, a better visual, or both.</p>
     {% endcall %}
 
@@ -100,17 +100,17 @@
     ], caption="Lo-fi emoji, interaction and conclusion screens.") }}
 
     {# ===== Solutions ===== #}
-    {% call cs.section("Solution #1: Emoji as bubbles", lead="Click any emoji to see how it changed across platforms and years.", id="solution-1") %}
+    {% call cs.section("Solution", lead="Click any emoji to see how it changed across platforms and years.", id="solution-1") %}
     <p>It comes after the simpler charts, so readers already know the filters it uses.</p>
     {% endcall %}
 
     {{ cs.figure(img('ux', 'cs171/hifi emoji.webp'), "Hi-fi emoji bubble chart section") }}
 
-    {{ cs.section("Solution #2: A game first", lead="“What emoji are you (right now)?” gets people clicking before the heavy charts.") }}
+    {{ cs.section(lead="“What emoji are you (right now)?” gets people clicking before the heavy charts.") }}
 
-    {{ cs.section("Solution #3: No soup", lead="A slider sets how many emoji float at once, and radio-style filters show they can be filtered.") }}
+    {{ cs.section(lead="A slider sets how many emoji float at once, and radio-style filters show they can be filtered.") }}
 
-    {% call cs.section("Solution #4: Plain words", lead="Testing showed the charts held up. Our words didn't.") %}
+    {% call cs.section(lead="Testing showed the charts held up. Our words didn't.") %}
     <p>Apart from one missing y-axis, the charts were fine. But “version” of what? What’s a “code value”? Long text between charts got skimmed, the floating emoji looked random at first, and one tester assumed emoji were part of ASCII. So we spelled out acronyms, turned a wall of text into a clickable timeline, and added a slide that says emoji are Unicode too.</p>
     {% endcall %}
 
@@ -143,16 +143,16 @@
     {% endcall %}
 
     {# ===== Results ===== #}
-    {% call cs.section("Results", label="small") %}
+    {% call cs.section("Reflection", lead="Results") %}
     <p>Both think-aloud testers got the main message. One said everything was “extremely clear” and worked out every control on her own. The other got the gist but stalled on “version”, “code value” and the long text between charts.</p>
     {% endcall %}
 
     {# ===== Reflection ===== #}
-    {% call cs.section("Reflection", lead="Labels are design.") %}
+    {% call cs.section(lead="Labels are design.") %}
     <p>I’d test the copy as early as the charts. I’d also show the basics first with a short guided tour, and make the floating emoji hold still for readers who turn motion off, with every control reachable from the keyboard.</p>
     {% endcall %}
 
-    {% call cs.section("What I'd measure next", label="small", index="Measure next") %}
+    {% call cs.section(lead="What I'd measure next") %}
     <ul>
         <li><strong>One-pass understanding:</strong> whether a first-time reader can say what Unicode is after scrolling through once.</li>
         <li><strong>Where people stop:</strong> scroll depth per section, to find the chart that loses them.</li>
