@@ -32,21 +32,21 @@
 {% call cs.body() %}
 
     {# ===== Context ===== #}
-    {% call cs.section("Context", lead="For the first time, nobody was promoting us but us.") %}
+    {% call cs.section("Problem", lead="For the first time, nobody was promoting us but us.") %}
     <p>Without MLH, our own feed was how hackers found us. Last year's whole campaign was a single launch post.</p>
     <p class="cs-hmw">How might a student hackathon stand out next to the big ones, with no MLH behind it?</p>
     {% endcall %}
 
     {# ===== Problems ===== #}
-    {% call cs.section("Problem #1", lead="Nobody could read the logo.") %}
+    {% call cs.section(lead="Nobody could read the logo.") %}
     <p>I either have the choice to revamp and make-up the old logo or entirely create a new one. Since the hackathon is quite iconic in its name, I decided to go with the former one, but when I asked past members what the old mark meant, most couldn't say.</p>
     {% endcall %}
 
-    {% call cs.section("Problem #2", lead="Every post started from zero.") %}
+    {% call cs.section(lead="Every post started from zero.") %}
     <p>With no system, each post took 3–4 days, and the feed never looked like one event, unable to gauge reactions from already interested hackers.</p>
     {% endcall %}
 
-    {% call cs.section("Problem #3", lead="The team spent its time asking, not designing.") %}
+    {% call cs.section(lead="The team spent its time asking, not designing.") %}
     <p>Members asked for direction 4.2 times per asset on average: where to upload, what was due, who it was for.</p>
     {% endcall %}
 
@@ -60,7 +60,7 @@
     {% endcall %}
 
     {# ===== Design approach ===== #}
-    {% call cs.section("Design approach", lead="Reusable tokens for packages.") %}
+    {% call cs.section("Idea", lead="Reusable tokens for packages.") %}
     <p>I built the identity small on purpose (one gradient, two typefaces, one set of shapes) so one component package could feed the site, social posts and print.</p>
     <p>
         — <strong>Palette:</strong> near-black navy, hot magenta, teal to ocean blue, cream glows, yellow only for the wordmark.
@@ -70,7 +70,7 @@
     {% endcall %}
 
     {# ===== Solution 1: the mark ===== #}
-    {% call cs.section("Solution #1: A monogram that holds its shape", lead="H, A, π stacked into one mark drawn on a grid.", id="solution-1") %}
+    {% call cs.section("Solution", lead="H, A, π stacked into one mark drawn on a grid.", id="solution-1") %}
     <p>It works from a favicon up to a banner, with a flat version for documents and a 2026 version for the theme. A small chip-like spark sits in the mark.</p>
     {% endcall %}
 
@@ -89,7 +89,7 @@
     {% endcall %}
 
     {# ===== Solution 2: the campaign kit ===== #}
-    {% call cs.section("Solution #2: A kit, not a one-off", lead="Every post drew from the same towers, moons and rockets.") %}
+    {% call cs.section(lead="Every post drew from the same towers, moons and rockets.") %}
     <p>The launch post got 3.4× last year's interactions (670 → 2,254) and 6.5× the saves (96 → 624). 84–85% of viewers on each post were new to us, up from 64.1%. Followers grew 3,663 → 4,772.</p>
     {% endcall %}
 
@@ -126,7 +126,7 @@
     {% endcall %}
 
     {# ===== Solution 3: the website ===== #}
-    {% call cs.section("Solution #3: Brand shipped as code", lead="Every color is a token, every decoration a shared SVG.") %}
+    {% call cs.section(lead="Every color is a token, every decoration a shared SVG.") %}
     <p>I prototyped the site in Figma Make before any visual design. The team built it as a reusable component package, and the same pieces feed social graphics and event materials: 20+ brand assets in all.</p>
     {% endcall %}
 
@@ -145,7 +145,7 @@
     {% endcall %}
 
     {# ===== Solution 4: the tracker ===== #}
-    {% call cs.section("Solution #4: A tracker for the team", lead="Questions moved from \"where\" to \"is this good?\"") %}
+    {% call cs.section(lead="Questions moved from \"where\" to \"is this good?\"") %}
     <p>I planned a component tracker with Codex and built it with Claude Code, mid-conversation with a sponsor. Posts went from 3–4 days to 1–2, and direction questions halved, 4.2 → 2.1. Before handing off, I wrote the site's README as a guide for next year's team.</p>
     {% endcall %}
 
@@ -159,7 +159,7 @@
                  zoom=False, caption="The site's team section, with directors as planets and organizers as stars.") }}
 
     {# ===== Solution 5: merch ===== #}
-    {% call cs.section("Solution #5: One mark, many materials", lead="The gradient doesn't print on everything, so each item got its own version.") %}
+    {% call cs.section(lead="The gradient doesn't print on everything, so each item got its own version.") %}
     <p>Full color for stickers, lanyards and the tote (one side theme art, one side monogram), five flat Pantone spots for the enamel pin. 600 sets for the weekend.</p>
     {% endcall %}
 
@@ -175,7 +175,7 @@
     {% endcall %}
 
     {# ===== Results ===== #}
-    {{ cs.section("Results", label="small") }}
+    {{ cs.section("Reflection", lead="Results") }}
 
     {{ cs.stats([
         ("1.45×", "submitted applications, ~1,000 → 1,450"),
@@ -187,7 +187,7 @@
     {% endcall %}
 
     {# ===== Reflection ===== #}
-    {{ cs.section("Reflection", lead="Twice the people started. Not twice the people finished.") }}
+    {{ cs.section(lead="Twice the people started. Not twice the people finished.") }}
 
     {{ cs.bars([
         ("Applications", 2660, [("Last year, started", 1300, "~1,300", False), ("Last year, submitted", 1000, "~1,000", False),
@@ -198,7 +198,7 @@
     <p>We put most of our posting into the launch, then went quiet while we worked on logistics, so nothing reminded people to come back. Next time I'd set up the system earlier and keep one or two posts a month, with countdown posts near the deadline. Around 7 hackers came up asking for another pin, and others stopped me to praise the website, so I'll take that :)!</p>
     {% endcall %}
 
-    {% call cs.section("What I'd measure next", label="small", index="Measure next") %}
+    {% call cs.section(lead="What I'd measure next") %}
     <ul>
         <li><strong>Completion rate by week:</strong> what share of started applications get submitted, and whether it jumps after countdown posts.</li>
         <li><strong>Which post brought each applicant:</strong> a separate link per post, so the bio link stops hiding where people came from.</li>

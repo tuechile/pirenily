@@ -26,7 +26,7 @@ IMAGE_FOLDERS = {
 
 # Cache-busting version appended to local CSS/JS URLs (?v=...).
 # Bump on every change so browsers fetch fresh assets.
-ASSET_VERSION = "386"
+ASSET_VERSION = "389"
 
 GALLERY_IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".gif", ".webp"}
 
@@ -235,6 +235,8 @@ SEARCH_INDEX = [
     ("/play/superface", ["superface", "super face", "self portrait", "self portraits", "portrait", "portraits",
                     "makeup", "persona"]),
     ("/play/illustration", ["illustration", "illustrations", "drawing", "drawings", "cartoon", "cartoons", "art"]),
+    ("/writing/tam-and-cam", ["tam and cam", "tam cam", "tam", "cam", "cinderella", "fairy tale", "vietnamese women",
+                              "ho xuan huong"]),
     ("/play/portal", ["portal", "the portal", "poems", "poem", "poetry", "short stories", "stories", "writing"]),
     ("/play/street", ["street", "street photography", "photography", "photos", "photo", "nikon", "camera"]),
     ("/projects/t4sg", ["t4sg", "2ft", "2feet", "2 ft", "2 feet", "2ft prosthetics", "prosthetics", "t4sg x 2ft",
@@ -652,8 +654,9 @@ PAGES = {
     "portal": ("/play/portal", "personal websites/portal.html"),
     "street": ("/play/street", None),
     "superface": ("/play/superface", None),
-    # Only the recruiter nav links here; for now it is locked and points to the Pirenily essay
+    # Only the recruiter nav links here: the Pirenily essay, then the essays below
     "writing": ("/writing", "recruiter/writing.html"),
+    "tamcam": ("/writing/tam-and-cam", "writing/tamcam.html"),
 }
 
 for _endpoint, (_path, _template) in PAGES.items():

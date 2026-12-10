@@ -1,17 +1,31 @@
 {% extends "recruiter/base.html" %}
 
-{% import "partials/icons.html" as icons %}
 {% block title %}| Writing{% endblock %}
 
 {% block main_class %}rc-writing{% endblock %}
 
 {% block middle %}
-{# Writing is locked for now; the one piece on offer is the story of this site #}
-<section class="rc-middle rc-locked" aria-label="Writing">
-    <div class="rc-col">
-        {{ icons.icon("lock", None, "rc-lock") }}
-        <h1>My writing is locked for now.</h1>
-        <p><a href="/projects/pirenily">Want to read how I designed this page instead?</a></p>
-    </div>
+{# Essays, in the Play cards' look: the story of this site first, then the rest newest first #}
+<section class="rc-middle" aria-label="Writing">
+    <ul class="rc-col rc-cards">
+        <li>
+            <a class="rc-card-item" href="/projects/pirenily">
+                <div class="rc-card-head">
+                    <h2>How I Built This Website</h2>
+                    <span>2026</span>
+                </div>
+                <p>The story of this website, from its name to how it was built.</p>
+            </a>
+        </li>
+        <li>
+            <a class="rc-card-item" href="/writing/tam-and-cam">
+                <div class="rc-card-head">
+                    <h2>The Story of Tam and Cam</h2>
+                    <span>2023</span>
+                </div>
+                <p>A Vietnamese Cinderella, its hidden ending, and the ideals Vietnamese women are still held to.</p>
+            </a>
+        </li>
+    </ul>
 </section>
 {% endblock %}

@@ -6,7 +6,6 @@
 {% block case %}
 
 {{ cs.hero("Where am I on campus?",
-           "Catch me if you can at these places!",
            tags=["HackHarvard: Director of Design & Engineering", "Office for the Arts: Student Content Creator",
                  "HPAIR: Director of Internal Relations"]) }}
 
@@ -59,8 +58,8 @@
     {% endcall %}
 
     {# ===== Office for the Arts ===== #}
-    {% call cs.section("Office for the Arts", sub="Student Content Creator",
-                       meta="Harvard Office for the Arts<br>September 2025–present",
+    {% call cs.section("Harvard Office for the Arts", sub="Student Content Creator",
+                       meta="September 2025–present",
                        links=[("instagram", "https://www.instagram.com/harvard_arts/"),
                               ("website", "https://ofa.fas.harvard.edu/")]) %}
     <p>
@@ -91,8 +90,8 @@
     {% endcall %}
 
     {# ===== HPAIR ===== #}
-    {% call cs.section("HPAIR", sub="Director of Internal Relations",
-                       meta="Harvard Project for Asian and International Relations<br>Previously Multimedia Associate",
+    {% call cs.section("Harvard Project for Asian and International Relations", sub="Director of Internal Relations",
+                       meta="Previously Multimedia Associate",
                        links=[("instagram", "https://www.instagram.com/officialhpair/"),
                               ("facebook", "https://www.facebook.com/official.hpair"),
                               ("linkedin", "https://www.linkedin.com/company/harvard-project-for-asian-and-international-relations-hpair-/"),

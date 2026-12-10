@@ -59,9 +59,15 @@
     border-color: var(--hairline-strong);
 }
 
-/* Its bottom line already closes the header, so the header's own divider goes */
+/* Its bottom line already closes the header, so the header's own divider goes, with the room under it,
+   and text straight after the header (Leadership) starts one gap below that line */
 :root[data-theme="light"] .cs-hero:has(.cs-facts) {
+    padding-bottom: 0;
     border-bottom: 0;
+}
+
+:root[data-theme="light"] .cs-hero:has(.cs-facts) + .case-page > .cs-section:first-child {
+    margin-top: 0;
 }
 
 /* The case-study rail rests in pale ink and goes full ink while hovered */
