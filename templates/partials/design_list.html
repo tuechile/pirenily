@@ -41,7 +41,6 @@
         <div class="strip-text">
             <p class="strip-caption">T4SG × 2ft Prosthetics</p>
             <p class="strip-desc">An offline-first inventory system for 2ft Prosthetics' volunteers across 10 countries. Delivered as a tested hi-fi prototype.</p>
-            <p class="strip-role easy-only">Role: UX Designer</p>
         </div>
     </a>
 
@@ -60,7 +59,6 @@
         <div class="strip-text">
             <p class="strip-caption">HackHarvard 2026: Hack to the Moon</p>
             <p class="strip-desc">Led a team of 6 on the brand, campaign, website and merch for a 500+ participant hackathon. Applications doubled.</p>
-            <p class="strip-role easy-only">Role: Director of Design &amp; Engineering</p>
         </div>
     </a>
 
@@ -80,7 +78,6 @@
         <div class="strip-text">
             <p class="strip-caption">Pirenily</p>
             <p class="strip-desc">How I built this website. Hardcoded, and every visual element is drawn by me ^v^ (not the fonts).</p>
-            <p class="strip-role easy-only">Role: Designer & Developer</p>
         </div>
     </a>
 
@@ -98,7 +95,6 @@
         <div class="strip-text">
             <p class="strip-caption">T4SG × CommonSpirit Health</p>
             <p class="strip-desc">12 weeks rebuilding CommonSpirit Health's internal tool for comparing community health needs across 200+ communities. Shipped.</p>
-            <p class="strip-role easy-only">Role: UX Lead</p>
         </div>
     </a>
 
@@ -117,7 +113,6 @@
         <div class="strip-text">
             <p class="strip-caption">The Story of Unicode</p>
             <p class="strip-desc">A scroll-driven data story for non-technical readers, our CS 1710 final as a team of two. Live, and both think-aloud testers got the main message.</p>
-            <p class="strip-role easy-only">Role: UX / Game Design / Story Structure</p>
         </div>
     </a>
 
@@ -134,7 +129,6 @@
         <div class="strip-text">
             <p class="strip-caption">Merch</p>
             <p class="strip-desc">Crests, posters and goods for HPAIR, IVMUN and HUDC.</p>
-            <p class="strip-role easy-only">Role: Designer</p>
         </div>
     </a>
 
@@ -151,7 +145,6 @@
         <div class="strip-text">
             <p class="strip-caption">Campus Involvement</p>
             <p class="strip-desc">Three Harvard organizations, with a measured result for each.</p>
-            <p class="strip-role easy-only">Role: Director of Design &amp; Engineering · Student Content Creator · Director of Internal Relations</p>
         </div>
     </a>
 
@@ -167,7 +160,6 @@
         <div class="strip-text">
             <p class="strip-caption">CNN Olympics</p>
             <p class="strip-desc">Commissioned team logos for CNN Hội Thao.</p>
-            <p class="strip-role easy-only">Role: Commissioned Designer</p>
         </div>
     </a>
 
@@ -183,7 +175,6 @@
         <div class="strip-text">
             <p class="strip-caption">Recít Film Studio</p>
             <p class="strip-desc">Posters and banners for a student-run Hanoi film studio making short films about Vietnamese stories.</p>
-            <p class="strip-role easy-only">Role: Art Director</p>
         </div>
     </a>
 
@@ -199,7 +190,6 @@
         <div class="strip-text">
             <p class="strip-caption">International Vietnam Model United Nations</p>
             <p class="strip-desc">Led design with a team of 7 for a conference of over 1,000 people.</p>
-            <p class="strip-role easy-only">Role: Design Lead</p>
         </div>
     </a>
 
@@ -215,7 +205,6 @@
         <div class="strip-text">
             <p class="strip-caption">CNN English Club: Highlander</p>
             <p class="strip-desc">A short film production team for CEC Oscar, a film event of CNN English Club.</p>
-            <p class="strip-role easy-only">Role: Director</p>
         </div>
     </a>
 
@@ -231,7 +220,6 @@
         <div class="strip-text">
             <p class="strip-caption">CNN English Club</p>
             <p class="strip-desc">Commissioned posters and tickets for CNN English Club.</p>
-            <p class="strip-role easy-only">Role: Commissioned Designer</p>
         </div>
     </div>
 
@@ -246,7 +234,6 @@
         <div class="strip-text">
             <p class="strip-caption">CNN Dance Club: TeddeAh!</p>
             <p class="strip-desc">Commissioned logo for TeddeAh!, a competitive dance group from CNN Dance Club.</p>
-            <p class="strip-role easy-only">Role: Commissioned Designer</p>
         </div>
     </div>
 </div>
@@ -268,18 +255,16 @@
         form.addEventListener("submit", function (e) {
             e.preventDefault();
             fetch(form.action, { method: "POST", body: new FormData(form) })
-                .then(function (r) { return r.text(); })
-                .then(function (html) {
-                    var doc = new DOMParser().parseFromString(html, "text/html");
+                .then(function (r) { return r.text().then(function (html) { return { url: r.url, html: html }; }); })
+                .then(function (res) {
+                    var doc = new DOMParser().parseFromString(res.html, "text/html");
+                    // A recruiter password opens recruiter view: load that page whole
+                    if (doc.body.classList.contains("rc")) { window.location.href = res.url; return; }
                     var fresh = doc.getElementById("portfolio");
                     var main = document.getElementById("portfolio");
                     if (!fresh || !main) { form.submit(); return; }
                     var top = main.getBoundingClientRect().top;
                     main.innerHTML = fresh.innerHTML;
-                    // the landing's Projects / Résumé buttons also depend on the access level
-                    // (swapped before the scripts run, so the toggle can wire up the new Résumé button)
-                    var pitch = document.querySelector(".home-footer-pitch"), freshPitch = doc.querySelector(".home-footer-pitch");
-                    if (pitch && freshPitch) pitch.innerHTML = freshPitch.innerHTML;
                     // innerHTML leaves scripts inert, so run the new ones (the toggle, and this gate on a wrong try)
                     main.querySelectorAll("script").forEach(function (old) {
                         var s = document.createElement("script");

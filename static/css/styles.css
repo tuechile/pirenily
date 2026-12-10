@@ -148,18 +148,12 @@ body {
   color: var(--c-strong);
 }
 .home-footer-meta{ opacity: 0.9; }
-.home-footer-pitch{ opacity: 0.9; font-size: var(--fs-small); }
-.home-footer-pitch a{ color: inherit; }
-/* Projects (and, with the full password, Résumé): two underlined links side by side */
-.home-footer-pitch:has(.pitch-btn){ display: flex; justify-content: center; gap: 1.25rem; }
-.pitch-btn:hover,
-.pitch-btn:focus-visible{ filter: var(--hover-blur); }
 /* Separators are <i>; on phones they drop and each phrase takes its own line */
-:is(.home-footer-meta, .home-footer-pitch){ text-align: center; padding: 0 1rem; }
-:is(.home-footer-meta, .home-footer-pitch) > *{ white-space: pre; font-style: normal; }
+.home-footer-meta{ text-align: center; padding: 0 1rem; }
+.home-footer-meta > *{ white-space: pre; font-style: normal; }
 @media (max-width: 666px){
-    :is(.home-footer-meta, .home-footer-pitch) > i{ display: none; }
-    :is(.home-footer-meta, .home-footer-pitch) > :is(span, a){ display: block; }
+    .home-footer-meta > i{ display: none; }
+    .home-footer-meta > :is(span, a){ display: block; }
 }
 
 /* Last line of the landing page */

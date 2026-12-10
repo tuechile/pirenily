@@ -46,7 +46,6 @@
                 <a class="nav-item" href="/#portfolio"{% if nav_section == "projects" %} aria-current="page"{% endif %}> Projects </a>
             </div>
             <span class="settings-switches">
-                <button class="nav-item settings-btn" type="button" data-switch="light" aria-label="Light">☀</button>
                 <button class="nav-item settings-btn" type="button" data-switch="sound" aria-label="Sound">♪</button>
             </span>
         </nav>
@@ -69,7 +68,6 @@
         {% block footer %}
         {% endblock %}
         <span>Chi (Tue) Le | pirenily | Updated {{ last_updated }}</span>
-        {% include "partials/recruiter_return.html" %}
     </footer>
     {% endif %}
 

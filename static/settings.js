@@ -1,17 +1,13 @@
-// Two switches in the nav: the light (on = "Your view", the paper light theme; off = "My view", dark)
-// and sound (music and click sounds). Loaded in <head> so the saved look is on <html> before the page paints.
+// The sound switch in the nav (music and click sounds), and the site's one look: "My view", dark and serif.
+// Loaded in <head> so the look is on <html> before the page paints. Recruiter pages set their own (recruiter/_light.html).
 (function () {
     // What every first-time visitor gets
     var DEFAULTS = {
-        light: false,
         sound: false
     };
 
-    // The look each light position switches to (see settings.css)
-    var VIEWS = {
-        on: { mode: "easy", theme: "light", font: "sans" },   // "Your view"
-        off: { mode: "mine", theme: "dark", font: "serif" }   // "My view"
-    };
+    // The look (see settings.css)
+    var VIEW = { mode: "mine", theme: "dark", font: "serif" };
 
     // Sound files. Put them in static/asset/audio/music/ and list the file names here,
     // e.g. tracks: ["night-walk.mp3"], clicks: ["tap-1.wav", "tap-2.wav"].
@@ -24,8 +20,6 @@
 
     // Typing one of these into the home finder flips a switch instead of searching
     var FINDER_WORDS = {
-        "light": { light: true }, "light mode": { light: true }, "lights on": { light: true },
-        "dark": { light: false }, "dark mode": { light: false }, "lights off": { light: false },
         "sound": { sound: true }, "music": { sound: true }, "mute": { sound: false }, "sound off": { sound: false }
     };
 
@@ -37,12 +31,12 @@
     function store(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {} }
 
     var s = Object.assign({}, DEFAULTS, load(KEY) || {});
+    delete s.light;   // left over from the old light switch
 
     function apply() {
-        var v = VIEWS[s.light ? "on" : "off"];
-        root.dataset.mode = v.mode;
-        root.dataset.theme = v.theme;
-        root.dataset.font = v.font;
+        root.dataset.mode = VIEW.mode;
+        root.dataset.theme = VIEW.theme;
+        root.dataset.font = VIEW.font;
         root.dataset.motion = reduced ? "reduced" : "full";
     }
     apply();
@@ -186,7 +180,7 @@
         });
         syncButtons();
 
-        // The finder: "light", "dark", "mute" ... flip a switch
+        // The finder: "sound", "mute" ... flip the switch
         var finder = document.querySelector('input[name="finder"]');
         if (finder) finder.addEventListener("keydown", function (e) {
             if (e.key !== "Enter") return;

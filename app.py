@@ -1,4 +1,4 @@
-from flask import Flask, Response, abort, render_template, request, redirect, url_for
+from flask import Flask, Response, abort, g, render_template, request, redirect, url_for
 from werkzeug.security import check_password_hash
 import difflib
 import hashlib
@@ -42,7 +42,7 @@ IMAGE_FOLDERS = {
 
 # Cache-busting version appended to local CSS/JS URLs (?v=...).
 # Bump on every change so browsers fetch fresh assets.
-ASSET_VERSION = "365"
+ASSET_VERSION = "367"
 
 GALLERY_IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".gif", ".webp"}
 
@@ -353,8 +353,9 @@ def find_page(query):
 # Every project page is password-gated.
 # The repo is public, so no password, hash or link lives in it. They come from the environment:
 # locally from .env (gitignored, read below), on Koyeb from its environment variables.
-#   PROJECTS_PASSWORD_HASH       the full password: projects and the CV tab
-#   PROJECTS_ONLY_PASSWORD_HASH  the projects-only password
+#   PROJECTS_PASSWORD_HASH       the full password: opens recruiter view as Product Designer (UI/UX)
+#   PM_PASSWORD_HASH             the same, as Technical Product Manager
+#   PROJECTS_ONLY_PASSWORD_HASH  the projects-only password: the dark site, no résumé
 #   RECRUITER_LINK               pirenily.com/<this> opens the full level with no password
 #                                (recruiter view as Technical Product Manager, the main résumé)
 #   DESIGN_RECRUITER_LINK        the same, as Product Designer with the design résumé
@@ -378,6 +379,7 @@ def _load_env_file(path=os.path.join(os.path.dirname(os.path.abspath(__file__)),
 _load_env_file()
 PROJECTS_PASSWORD_HASH = os.environ.get("PROJECTS_PASSWORD_HASH", "")
 PROJECTS_ONLY_PASSWORD_HASH = os.environ.get("PROJECTS_ONLY_PASSWORD_HASH", "")
+PM_PASSWORD_HASH = os.environ.get("PM_PASSWORD_HASH", "")
 RECRUITER_LINK = os.environ.get("RECRUITER_LINK", "")
 DESIGN_LINK = os.environ.get("DESIGN_RECRUITER_LINK", "")
 PROJECTS_COOKIE = "projects_key"
@@ -391,8 +393,31 @@ CV_URL = "https://docs.google.com/document/d/1I9r2JRAZNCa9Ej9AuDN5b10PXsnvO7v-/e
 DESIGN_CV_URL = "https://docs.google.com/document/d/11dQyfTq5Ep3VOSEsZvTa2MJPSq22Sn6D/edit"
 
 
+def key_kind(key=None):
+    """'design' or 'pm' for the recruiter keys (links and passwords), 'projects' for the
+    projects-only password, else None. Cached per request: the hashes are slow on purpose."""
+    cookie = key is None
+    if cookie:
+        if "key_kind" in g:
+            return g.key_kind
+        key = request.cookies.get(PROJECTS_COOKIE, "")
+    kind = None
+    if key:
+        if (DESIGN_LINK and hmac.compare_digest(key, DESIGN_LINK)) or \
+                (PROJECTS_PASSWORD_HASH and check_password_hash(PROJECTS_PASSWORD_HASH, key)):
+            kind = "design"
+        elif (RECRUITER_LINK and hmac.compare_digest(key, RECRUITER_LINK)) or \
+                (PM_PASSWORD_HASH and check_password_hash(PM_PASSWORD_HASH, key)):
+            kind = "pm"
+        elif PROJECTS_ONLY_PASSWORD_HASH and check_password_hash(PROJECTS_ONLY_PASSWORD_HASH, key):
+            kind = "projects"
+    if cookie:
+        g.key_kind = kind
+    return kind
+
+
 def design_track():
-    return bool(DESIGN_LINK) and hmac.compare_digest(request.cookies.get(PROJECTS_COOKIE, ""), DESIGN_LINK)
+    return key_kind() == "design"
 
 
 def current_cv_url():
@@ -401,16 +426,8 @@ def current_cv_url():
 
 def access_level(key=None):
     """'cv' for the full password, 'projects' for the projects-only one, else None."""
-    key = request.cookies.get(PROJECTS_COOKIE, "") if key is None else key
-    if not key:
-        return None
-    if (RECRUITER_LINK and hmac.compare_digest(key, RECRUITER_LINK)) or \
-            (DESIGN_LINK and hmac.compare_digest(key, DESIGN_LINK)) or \
-            (PROJECTS_PASSWORD_HASH and check_password_hash(PROJECTS_PASSWORD_HASH, key)):
-        return "cv"
-    if PROJECTS_ONLY_PASSWORD_HASH and check_password_hash(PROJECTS_ONLY_PASSWORD_HASH, key):
-        return "projects"
-    return None
+    kind = key_kind(key)
+    return "cv" if kind in ("design", "pm") else kind
 
 
 def projects_unlocked():
@@ -497,28 +514,33 @@ def unlock():
     if not target.startswith("/") or target.startswith("//"):
         target = "/#portfolio"
     key = request.form.get("password", "")
-    if access_level(key) is None:
+    kind = key_kind(key)
+    if kind is None:
         if target.startswith("/#"):
             return render_template("index.html", wrong=True), 401
         return render_template("projects_gate.html", next=target, wrong=True), 401
-    response = redirect(target)
-    response.set_cookie(PROJECTS_COOKIE, key, max_age=60 * 60 * 24 * 30,
-                        httponly=True, secure=request.is_secure, samesite="Lax")
-    return response
+    if kind == "projects":
+        # The dark site with the projects open, no résumé
+        response = redirect(target)
+        response.set_cookie(PROJECTS_COOKIE, key, max_age=60 * 60 * 24 * 30,
+                            httponly=True, secure=request.is_secure, samesite="Lax")
+        response.delete_cookie(RECRUITER_COOKIE)
+        return response
+    # The recruiter passwords open recruiter view, as the matching link does
+    return recruiter_link(key, "/" if target.startswith("/#") else target)
 
 
-def recruiter_link(link=None):
+def recruiter_link(link=None, target=None):
     # ?next=/projects/t4sg lets the CV link straight to a case study and unlock it on the way.
     # The link also turns on recruiter mode: home, About, Play and Writing become the light recruiter pages.
-    target = request.args.get("next", "")
+    if target is None:
+        target = request.args.get("next", "")
     if not target.startswith("/") or target[1:2] in ("/", "\\"):
         target = "/"
     response = redirect(target)
     response.set_cookie(PROJECTS_COOKIE, link or RECRUITER_LINK, max_age=60 * 60 * 24 * 30,
                         httponly=True, secure=request.is_secure, samesite="Lax")
     response.set_cookie(RECRUITER_COOKIE, "1", max_age=60 * 60 * 24 * 30,
-                        httponly=True, secure=request.is_secure, samesite="Lax")
-    response.set_cookie(RECRUITER_SEEN_COOKIE, "1", max_age=60 * 60 * 24 * 30,
                         httponly=True, secure=request.is_secure, samesite="Lax")
     return response
 
@@ -528,8 +550,6 @@ def design_link():
 
 
 RECRUITER_COOKIE = "recruiter_view"
-# Stays after "Not a recruiter?", so Your view can offer the way back
-RECRUITER_SEEN_COOKIE = "recruiter_seen"
 
 
 def recruiter_mode():
@@ -538,8 +558,7 @@ def recruiter_mode():
 
 @app.context_processor
 def inject_recruiter_mode():
-    seen = request.cookies.get(RECRUITER_SEEN_COOKIE) == "1" and projects_unlocked()
-    return dict(recruiter=recruiter_mode(), recruiter_seen=seen, design_track=design_track())
+    return dict(recruiter=recruiter_mode(), design_track=design_track())
 
 
 # The eye on the back of the recruiter flip card: "Not a recruiter?" drops back to the normal site
@@ -547,16 +566,6 @@ def inject_recruiter_mode():
 def full_site():
     response = redirect("/")
     response.delete_cookie(RECRUITER_COOKIE)
-    return response
-
-
-# "Come back to be a recruiter?" in Your view: only for visitors who opened the recruiter link before
-@app.route("/recruiter")
-def recruiter_view():
-    response = redirect("/")
-    if request.cookies.get(RECRUITER_SEEN_COOKIE) == "1" and projects_unlocked():
-        response.set_cookie(RECRUITER_COOKIE, "1", max_age=60 * 60 * 24 * 30,
-                            httponly=True, secure=request.is_secure, samesite="Lax")
     return response
 
 
