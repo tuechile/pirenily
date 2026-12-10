@@ -26,7 +26,7 @@ IMAGE_FOLDERS = {
 
 # Cache-busting version appended to local CSS/JS URLs (?v=...).
 # Bump on every change so browsers fetch fresh assets.
-ASSET_VERSION = "393"
+ASSET_VERSION = "394"
 
 GALLERY_IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".gif", ".webp"}
 
@@ -237,7 +237,9 @@ SEARCH_INDEX = [
     ("/play/illustration", ["illustration", "illustrations", "drawing", "drawings", "cartoon", "cartoons", "art"]),
     ("/writing/tam-and-cam", ["tam and cam", "tam cam", "tam", "cam", "cinderella", "fairy tale", "vietnamese women",
                               "ho xuan huong"]),
-    ("/play/portal", ["portal", "the portal", "poems", "poem", "poetry", "short stories", "stories", "writing"]),
+    ("/writing/step-the-portal", ["step the portal", "poems", "poem", "poetry", "short stories", "stories",
+                                  "vietnamese poems", "tre", "nang tho", "cong anh"]),
+    ("/play/portal", ["portal", "the portal", "break the portal", "writing"]),
     ("/play/street", ["street", "street photography", "photography", "photos", "photo", "nikon", "camera"]),
     ("/projects/t4sg", ["t4sg", "2ft", "2feet", "2 ft", "2 feet", "2ft prosthetics", "prosthetics", "t4sg x 2ft",
                "tech 4 social good", "tech for social good", "inventory"]),
@@ -606,7 +608,7 @@ RECRUITER_PLAY = [
      "desc": "Self-edited self-portraits exploring makeup and persona.", "previews": ("self", None)},
     {"title": "Video essays", "cat": "essays", "when": "May 2025", "at": 202505, "href": "/play/essays",
      "desc": "A list of possible video essays I might create.", "previews": ("other", ["coming-soon.webp"])},
-    {"title": "The Portal", "cat": "essays", "when": "Discontinued in 2021", "at": 202100, "href": "/play/portal",
+    {"title": "Break the Portal", "cat": "essays", "when": "Discontinued in 2021", "at": 202100, "href": "/play/portal",
      "desc": "A collection of poems and short stories.", "previews": None},
     {"title": "Illustrations", "cat": "art", "when": "Delayed after 2022", "at": 202200, "href": "/play/illustration",
      "desc": "My journey in the world of drawing cartoons (2018-2024).", "previews": ("illustration", None)},
@@ -657,6 +659,7 @@ PAGES = {
     # Only the recruiter nav links here: the Pirenily essay, then the essays below
     "writing": ("/writing", "recruiter/writing.html"),
     "tamcam": ("/writing/tam-and-cam", "writing/tamcam.html"),
+    "step_portal": ("/writing/step-the-portal", "writing/portal.html"),
 }
 
 for _endpoint, (_path, _template) in PAGES.items():
