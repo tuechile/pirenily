@@ -1,10 +1,9 @@
 # Pirenily — A Personal Archive
-
-Pirenily is my personal portfolio: design work, side projects, coding, and the odd creative experiment, all in one dark, quiet archive. Live at [pirenily.com](https://pirenily.com).
+Hi this is Chi Le like the country. Pirenily is my personal portfolio with all of my design work, side projects, coding, and cringe old projects #yolo. Live at [pirenily.com](https://pirenily.com).
 
 ## A short history of this repo
 
-**2021–2024: someone else's template.** The repo started life as [koyeb/example-flask](https://github.com/koyeb/example-flask), Koyeb's starter Flask app. The first stretch of history isn't mine: an initial commit in November 2021, a `$PORT` fix in the Procfile, CI setup in 2023, and then a long tail of "Automated empty commit to keep repo active" commits from a GitHub Action. That's why the folder is still called `example-flask`.
+**2021–2024: Not this one actually ** The repo started life as [koyeb/example-flask](https://github.com/koyeb/example-flask), Koyeb's starter Flask app. The first stretch of history isn't mine: an initial commit in November 2021, a `$PORT` fix in the Procfile, CI setup in 2023, and then a long tail of "Automated empty commit to keep repo active" commits from a GitHub Action. That's why the folder is still called `example-flask`.
 
 **December 2024: my own website.** I forked the template on 8 December 2024 for my CS50 final project. The first commit is literally called "my own website", and the same day is a frantic pile of `center`, `center`, `center`, `final`, `finalize`, `final touches`. That version had the Design / Play split, the AFVS p5.js sketches, and the first hand-drawn visuals.
 
