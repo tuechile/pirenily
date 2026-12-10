@@ -1052,6 +1052,12 @@ html {
     text-align: right;
 }
 
+/* Step the Portal: three blank lines between pieces, and a bigger title on each */
+.essay.essay--poems h2 {
+    margin-top: calc(3 * 1.05rem * var(--lh));   /* three lines of the 1.05rem body text */
+    font-size: 1.6rem;
+}
+
 /* Title with the speaker beside it: off is dimmed, like the nav switches */
 .essay-title {
     display: flex;
